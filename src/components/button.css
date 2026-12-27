@@ -1,56 +1,80 @@
 @layer ui {
   .ui-button {
+    --ui-fill: var(--color-action);
+
     display: inline-flex;
     box-sizing: border-box;
     align-items: center;
     justify-content: center;
     justify-self: start;
-    min-height: var(--control-height);
-    padding: var(--space-2) var(--space-6);
-    border: var(--rule-active);
-    border-radius: var(--radius);
-    background: var(--color-action);
+    padding: calc(var(--ui-space-2) - var(--ui-border-width))
+      calc(var(--ui-space-3) - var(--ui-border-width));
+    border: var(--ui-border-width) solid transparent;
+    border-radius: var(--ui-radius);
+    background: var(--ui-fill);
     color: var(--color-on-action);
-    font: inherit;
+    font-family: inherit;
+    font-size: var(--ui-text);
     font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
   }
 
-  .ui-button:hover,
-  .ui-button[data-pressed] {
-    border-color: var(--color-action-strong);
-    background: var(--color-action-strong);
-    color: var(--color-on-action);
-  }
-
-  .ui-button:focus-visible {
-    outline: var(--focus-outline);
-    outline-offset: var(--focus-gap);
-  }
-
   .ui-button[data-variant="secondary"] {
-    background: transparent;
-    color: var(--color-action);
+    --ui-fill: var(--color-secondary);
+
+    color: var(--color-on-secondary);
   }
 
-  .ui-button[data-variant="secondary"]:hover,
-  .ui-button[data-variant="secondary"][data-pressed] {
-    color: var(--color-action-strong);
+  .ui-button[data-variant="quiet"] {
+    --ui-fill: transparent;
+
+    padding-inline: calc(var(--ui-space-1) - var(--ui-border-width));
+    color: inherit;
+  }
+
+  .ui-button[data-full-width] {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .ui-button:hover {
+    background: color-mix(in srgb, var(--ui-fill) 90%, black);
+  }
+
+  .ui-button[data-variant="quiet"]:hover {
+    background: transparent;
+    opacity: 0.75;
+  }
+
+  .ui-button:active,
+  .ui-button[data-pressed] {
+    transform: scale(0.98);
   }
 
   .ui-button[data-disabled] {
-    border-color: var(--color-field-edge);
-    background: transparent;
-    color: var(--color-text-quiet);
-    cursor: default;
+    background: var(--ui-fill);
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
   }
 
   .ui-button[data-sending] {
-    border-color: var(--color-field-edge);
+    border-color: currentcolor;
     background: transparent;
-    color: var(--color-text-quiet);
+    color: color-mix(in srgb, var(--color-text) var(--ui-quiet), transparent);
     cursor: progress;
-    transition: all 0s var(--delay-feedback);
+    transform: none;
+    transition: all 0s var(--ui-delay-feedback);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-button:not([data-sending]) {
+      transition:
+        background-color 0.15s,
+        opacity 0.15s,
+        transform 0.1s;
+    }
   }
 }

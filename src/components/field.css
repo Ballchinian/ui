@@ -1,49 +1,44 @@
 @layer ui {
   .ui-field {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--ui-space-1);
+    min-width: 0;
+    font-size: var(--ui-text-small);
+    line-height: var(--ui-line-height);
   }
 
   .ui-field-label {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .ui-field-description {
-    color: var(--color-text-quiet);
-    font-size: var(--text-small);
+    color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
   }
 
   .ui-field-error {
-    color: var(--color-error);
-    font-size: var(--text-small);
-    font-weight: 600;
+    color: var(--ui-color-error);
   }
 
   .ui-field-control {
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--control-height);
-    padding: var(--space-2) var(--space-3);
-    border: none;
-    border-block-end: var(--rule-field);
-    border-radius: var(--radius) var(--radius) 0 0;
+    padding: var(--ui-space-1) var(--ui-space-2);
+    border: var(--ui-border-width) solid
+      color-mix(in srgb, var(--color-on-field) var(--ui-quiet), transparent);
+    border-radius: var(--ui-radius);
     background-color: var(--color-field);
-    color: var(--color-text);
-    font: inherit;
+    color: var(--color-on-field);
+    font-family: inherit;
+    font-size: var(--ui-text);
+    line-height: var(--ui-line-height);
     text-align: start;
   }
 
-  .ui-field-control:focus-visible {
-    outline: var(--focus-outline);
-    outline-offset: var(--focus-gap);
-  }
-
   .ui-field-control[data-disabled] {
-    background-color: transparent;
-    color: var(--color-text-quiet);
+    opacity: 0.45;
   }
 
   .ui-field[data-invalid] .ui-field-control {
-    border-block-end: var(--rule-error);
+    border-color: var(--ui-color-error);
   }
 }
