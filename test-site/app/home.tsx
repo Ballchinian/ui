@@ -1,13 +1,19 @@
-import * as components from "@ballchinian/ui";
-import * as reactRouterComponents from "@ballchinian/ui/react-router";
+import { Button, FormError, Select, TextField } from "@ballchinian/ui";
+import { ButtonLink, RouterForm } from "@ballchinian/ui/react-router";
 
-const names = Object.keys({ ...components, ...reactRouterComponents });
+const sizes = [{ id: "s", label: "Small" }];
 
 export default function Home() {
   return (
     <main>
       <h1>The package loaded</h1>
-      <p>Components: {names.join(", ") || "none"}</p>
+      <Button>Button</Button>
+      <ButtonLink to="/">ButtonLink</ButtonLink>
+      <RouterForm>
+        <FormError>FormError</FormError>
+        <TextField label="TextField" name="text" />
+        <Select label="Select" name="size" options={sizes} />
+      </RouterForm>
     </main>
   );
 }
