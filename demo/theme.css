@@ -1,0 +1,20 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --color-background: light-dark(#fff, #18212a);
+    --color-text: light-dark(#17212c, #e7ecf0);
+    --font-body: system-ui, sans-serif;
+    --space-4: 1rem;
+    --space-8: 2rem;
+  }
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+}
