@@ -1,15 +1,18 @@
 import type { ReactNode } from "react";
 import { ButtonExamples } from "./examples/button-examples";
+import { DarkCardExamples } from "./examples/dark-card-examples";
 import { FormExamples } from "./examples/form-examples";
 import { RouterFormExamples } from "./examples/router-form-examples";
 import { SelectExamples } from "./examples/select-examples";
 import { TextFieldExamples } from "./examples/text-field-examples";
+import { SiteSwitch } from "./site-switch";
 import "./demo.css";
 
 export function Demo() {
   return (
     <main className="demo">
       <h1>Component library</h1>
+      <SiteSwitch />
       <Section name="Button and ButtonLink">
         <ButtonExamples />
       </Section>
@@ -24,6 +27,9 @@ export function Demo() {
       </Section>
       <Section name="RouterForm">
         <RouterFormExamples />
+      </Section>
+      <Section name="On a dark card">
+        <DarkCardExamples />
       </Section>
     </main>
   );

@@ -1,0 +1,15 @@
+@layer tokens {
+  :root,
+  .ui-dark {
+    color-scheme: dark;
+
+    --color-background: #0d1b2a;
+    --color-text: #e0e1dd;
+    --color-action: #e0e1dd;
+    --color-on-action: #0d1b2a;
+    --color-secondary: #415a77;
+    --color-on-secondary: #fff;
+    --color-field: #1b263b;
+    --color-on-field: #e0e1dd;
+  }
+}
