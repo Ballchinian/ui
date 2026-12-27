@@ -1,0 +1,56 @@
+@layer ui {
+  .ui-button {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-6);
+    border: var(--rule-active);
+    border-radius: var(--radius);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ui-button:hover,
+  .ui-button[data-pressed] {
+    border-color: var(--color-action-strong);
+    background: var(--color-action-strong);
+    color: var(--color-on-action);
+  }
+
+  .ui-button:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-gap);
+  }
+
+  .ui-button[data-variant="secondary"] {
+    background: transparent;
+    color: var(--color-action);
+  }
+
+  .ui-button[data-variant="secondary"]:hover,
+  .ui-button[data-variant="secondary"][data-pressed] {
+    color: var(--color-action-strong);
+  }
+
+  .ui-button[data-disabled] {
+    border-color: var(--color-field-edge);
+    background: transparent;
+    color: var(--color-text-quiet);
+    cursor: default;
+  }
+
+  .ui-button[data-sending] {
+    border-color: var(--color-field-edge);
+    background: transparent;
+    color: var(--color-text-quiet);
+    cursor: progress;
+    transition: all 0s var(--delay-feedback);
+  }
+}

@@ -2,6 +2,18 @@
   .demo {
     display: grid;
     gap: var(--space-8);
+    max-width: 40rem;
     padding: var(--space-8) var(--space-4);
+  }
+
+  .demo h1,
+  .demo h2 {
+    margin: 0;
+  }
+
+  .demo-examples {
+    display: grid;
+    gap: var(--space-6);
+    margin-block-start: var(--space-4);
   }
 }

@@ -1,17 +1,39 @@
+import type { ReactNode } from "react";
+import { ButtonExamples } from "./examples/button-examples";
+import { FormExamples } from "./examples/form-examples";
+import { RouterFormExamples } from "./examples/router-form-examples";
+import { SelectExamples } from "./examples/select-examples";
+import { TextFieldExamples } from "./examples/text-field-examples";
 import "./demo.css";
-import { examples } from "./examples";
 
 export function Demo() {
   return (
     <main className="demo">
       <h1>Component library</h1>
-      {examples.length === 0 && <p>No components have been added yet.</p>}
-      {examples.map(({ name, content }) => (
-        <section key={name} aria-label={name}>
-          <h2>{name}</h2>
-          {content}
-        </section>
-      ))}
+      <Section name="Button and ButtonLink">
+        <ButtonExamples />
+      </Section>
+      <Section name="TextField">
+        <TextFieldExamples />
+      </Section>
+      <Section name="Select">
+        <SelectExamples />
+      </Section>
+      <Section name="Form, SubmitButton and FormError">
+        <FormExamples />
+      </Section>
+      <Section name="RouterForm">
+        <RouterFormExamples />
+      </Section>
     </main>
+  );
+}
+
+function Section({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <section aria-label={name}>
+      <h2>{name}</h2>
+      <div className="demo-examples">{children}</div>
+    </section>
   );
 }

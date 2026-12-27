@@ -1,0 +1,35 @@
+@layer ui {
+  .ui-select-button {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .ui-select-options {
+    box-sizing: border-box;
+    overflow: auto;
+    width: var(--trigger-width);
+    border: var(--rule-field);
+    border-radius: var(--radius);
+    background: var(--color-field);
+    color: var(--color-text);
+  }
+
+  .ui-select-option {
+    padding: var(--space-2) var(--space-3);
+    cursor: pointer;
+  }
+
+  .ui-select-option[data-selected] {
+    font-weight: 650;
+  }
+
+  .ui-select-option[data-focused] {
+    outline: var(--outline-in-forced-colors);
+    outline-offset: calc(-1 * var(--focus-gap));
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+}

@@ -1,0 +1,17 @@
+import { type FormErrors, SubmitButton, TextField } from "@ballchinian/ui";
+import { RouterForm } from "@ballchinian/ui/react-router";
+import { useActionData } from "react-router";
+
+export function RouterFormExamples() {
+  const errors = useActionData<FormErrors>();
+  return (
+    <RouterForm errors={errors}>
+      <TextField
+        description="Leave it empty or enter Sam to see an error from the server."
+        label="Name in a router form"
+        name="name"
+      />
+      <SubmitButton>Save in a router form</SubmitButton>
+    </RouterForm>
+  );
+}
