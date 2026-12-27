@@ -1,10 +1,8 @@
 import { Link, type LinkProps } from "react-router";
-import type { ButtonVariant } from "../components/button";
+import { type ButtonLook, buttonLook } from "../components/button";
 
-export type ButtonLinkProps = Omit<LinkProps, "className"> & {
-  variant?: ButtonVariant;
-};
+export type ButtonLinkProps = Omit<LinkProps, "className"> & ButtonLook;
 
-export function ButtonLink({ variant = "primary", ...props }: ButtonLinkProps) {
-  return <Link {...props} className="ui-button" data-variant={variant} />;
+export function ButtonLink({ variant, fullWidth, ...props }: ButtonLinkProps) {
+  return <Link {...props} {...buttonLook({ variant, fullWidth })} />;
 }

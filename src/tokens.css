@@ -1,0 +1,37 @@
+@layer tokens {
+  /* Vite's rewrite of light-dark() gives no colour at all without a color-scheme. */
+  :where(:root) {
+    color-scheme: light;
+  }
+}
+
+@layer ui {
+  :root {
+    --ui-text: 1rem;
+    --ui-text-small: 0.875rem;
+    --ui-line-height: 1.5;
+
+    --ui-space-1: 0.5rem;
+    --ui-space-2: 1rem;
+    --ui-space-3: 1.5rem;
+
+    --ui-radius: 14px;
+    --ui-border-width: 1px;
+    --ui-ring-width: 2px;
+    --ui-forced-colors-outline: var(--ui-ring-width) solid transparent;
+
+    --ui-quiet: 72%;
+    --ui-delay-feedback: 0.3s;
+  }
+
+  :root,
+  .ui-dark {
+    --ui-color-error: light-dark(#a3262b, #ffa39c);
+  }
+
+  .ui-dark {
+    color-scheme: dark;
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+}

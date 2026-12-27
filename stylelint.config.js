@@ -23,14 +23,16 @@ export default {
     "scale-unlimited/declaration-strict-value": [
       tokenProperties,
       {
-        ignoreValues: ["/^(0|auto|none|inherit|transparent|currentcolor)$/i"],
+        ignoreValues: [
+          "/^(0|auto|none|solid|inherit|transparent|currentcolor)$/i",
+        ],
         disableFix: true,
       },
     ],
   },
   overrides: [
     {
-      files: ["demo/theme.css"],
+      files: ["src/tokens.css", "demo/sites/*.css"],
       rules: {
         "scale-unlimited/declaration-strict-value": null,
         "custom-property-empty-line-before": null,

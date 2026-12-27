@@ -4,7 +4,6 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import "@ballchinian/ui/styles.css";
 import { Demo } from "./demo";
 import { saveName } from "./examples/save-name";
-import "./theme.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("The page has no #root element.");

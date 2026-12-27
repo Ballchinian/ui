@@ -4,13 +4,24 @@ import {
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components";
 
-export type ButtonVariant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary" | "quiet";
 
-export type ButtonProps = Omit<AriaButtonProps, "className" | "children"> & {
-  variant?: ButtonVariant;
-  children: ReactNode;
+export type ButtonLook = {
+  variant?: ButtonVariant | undefined;
+  fullWidth?: boolean | undefined;
 };
 
-export function Button({ variant = "primary", ...props }: ButtonProps) {
-  return <AriaButton {...props} className="ui-button" data-variant={variant} />;
+export type ButtonProps = Omit<AriaButtonProps, "className" | "children"> &
+  ButtonLook & { children: ReactNode };
+
+export function Button({ variant, fullWidth, ...props }: ButtonProps) {
+  return <AriaButton {...props} {...buttonLook({ variant, fullWidth })} />;
+}
+
+export function buttonLook({ variant = "primary", fullWidth }: ButtonLook) {
+  return {
+    className: "ui-button",
+    "data-variant": variant,
+    "data-full-width": fullWidth || undefined,
+  };
 }

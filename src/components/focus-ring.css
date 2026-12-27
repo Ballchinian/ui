@@ -1,0 +1,12 @@
+@layer ui {
+  .ui-button:focus-visible,
+  .ui-field-control:focus-visible {
+    --ui-ring:
+      0 0 0 var(--ui-ring-width) var(--color-background),
+      0 0 0 calc(2 * var(--ui-ring-width)) var(--color-text);
+
+    /* WCAG 2.4.7: forced colours remove shadows, and show this outline instead. */
+    outline: var(--ui-forced-colors-outline);
+    box-shadow: var(--ui-ring);
+  }
+}

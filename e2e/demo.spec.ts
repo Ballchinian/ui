@@ -7,6 +7,13 @@ const screens = [
   { device: "phone", size: { width: 320, height: 640 } },
   { device: "desktop", size: { width: 1280, height: 800 } },
 ];
+// The sites with one look get the opposite device, which they must ignore.
+const looks = [
+  { site: "memory", colorScheme: "light" },
+  { site: "memory", colorScheme: "dark" },
+  { site: "secret-santa", colorScheme: "dark" },
+  { site: "portfolio", colorScheme: "light" },
+] as const;
 
 async function showEveryError(page: Page) {
   const fields = page.getByRole("region", { name: /^(TextField|Select)$/ });
@@ -35,13 +42,13 @@ function pageWidth(page: Page) {
 }
 
 for (const { device, size } of screens) {
-  for (const colorScheme of ["light", "dark"] as const) {
-    test(`the demo page meets WCAG 2.2 AA and fits a ${colorScheme} ${device}`, async ({
+  for (const { site, colorScheme } of looks) {
+    test(`${site} meets WCAG 2.2 AA and fits a ${colorScheme} ${device}`, async ({
       page,
     }) => {
       await page.setViewportSize(size);
       await page.emulateMedia({ colorScheme });
-      await page.goto(demoUrl);
+      await page.goto(`${demoUrl}/?site=${site}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await showEveryError(page);
 
@@ -49,13 +56,16 @@ for (const { device, size } of screens) {
       expect(await pageWidth(page)).toBeLessThanOrEqual(size.width);
     });
 
-    test(`an open Select meets WCAG 2.2 AA on a ${colorScheme} ${device}`, async ({
+    test(`an open Select in ${site} meets WCAG 2.2 AA on a ${colorScheme} ${device}`, async ({
       page,
     }) => {
       await page.setViewportSize(size);
       await page.emulateMedia({ colorScheme });
-      await page.goto(demoUrl);
-      await page.getByRole("button", { name: "Nothing chosen" }).press("Enter");
+      await page.goto(`${demoUrl}/?site=${site}`);
+      await page
+        .getByRole("region", { name: "Select", exact: true })
+        .getByRole("button", { name: "Nothing chosen" })
+        .press("Enter");
       await expect(page.getByRole("option", { name: "Small" })).toBeFocused();
 
       expect(await findProblems(page)).toEqual([]);
