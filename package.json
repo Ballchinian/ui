@@ -32,7 +32,7 @@
   "scripts": {
     "dev": "vite demo",
     "build": "tsdown",
-    "check": "pnpm typecheck && pnpm lint && pnpm build && pnpm check:package",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:package",
     "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
     "start:demo": "vite build demo && vite preview demo",
     "start:test-site": "pnpm build && pnpm pack --out test-site/ballchinian-ui.tgz && cd test-site && pnpm install && pnpm build && pnpm start",
@@ -41,6 +41,7 @@
     "lint:code": "biome check .",
     "lint:css": "stylelint \"{src,demo}/**/*.css\"",
     "format": "biome check --write .",
+    "test": "vitest run",
     "test:e2e": "playwright test"
   },
   "peerDependencies": {
@@ -63,6 +64,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
@@ -73,6 +75,8 @@
     "stylelint-declaration-strict-value": "^1.13.0",
     "tsdown": "^0.23.13",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
   }
 }
