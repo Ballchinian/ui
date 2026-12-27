@@ -1,0 +1,8 @@
+@layer ui {
+  .ui-text-area {
+    display: block;
+    min-height: calc(4lh + 2 * var(--space-2));
+    resize: vertical;
+    field-sizing: content;
+  }
+}
