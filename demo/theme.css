@@ -2,11 +2,35 @@
   :root {
     color-scheme: light dark;
 
-    --color-background: light-dark(#fff, #18212a);
+    --color-background: light-dark(#f1f4f6, #18212a);
+    --color-field: light-dark(#fff, #212c37);
+    --color-field-edge: light-dark(#657381, #8493a2);
     --color-text: light-dark(#17212c, #e7ecf0);
+    --color-text-quiet: light-dark(#4b5866, #a9b5c1);
+    --color-action: light-dark(#0b5a62, #74cbd1);
+    --color-action-strong: light-dark(#07434a, #9cdfe3);
+    --color-on-action: light-dark(#fff, #0d2327);
+    --color-error: light-dark(#a3262b, #ffa39c);
+
     --font-body: system-ui, sans-serif;
+    --text-small: 1rem;
+
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
     --space-4: 1rem;
+    --space-6: 1.5rem;
     --space-8: 2rem;
+
+    --radius: 0.1875rem;
+    --rule-field: 2px solid var(--color-field-edge);
+    --rule-active: 2px solid var(--color-action);
+    --rule-error: 2px solid var(--color-error);
+    --focus-outline: 3px solid var(--color-action);
+    --focus-gap: 2px;
+    --outline-in-forced-colors: 2px solid transparent;
+
+    --delay-feedback: 0.3s;
+    --control-height: 3rem;
   }
 }
 
@@ -16,5 +40,6 @@
     background: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
+    line-height: 1.5;
   }
 }
