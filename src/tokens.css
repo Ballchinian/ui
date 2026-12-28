@@ -8,7 +8,6 @@
 @layer ui {
   :root {
     --ui-text: 1rem;
-    --ui-text-small: 0.875rem;
     --ui-line-height: 1.5;
 
     --ui-space-1: 0.5rem;

@@ -1,5 +1,11 @@
 # @ethannewiss/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- febef78: Labels, hints and field errors are 16px instead of 14px, the same size as the text in the field.
+
 ## 0.1.0
 
 ### Minor Changes
