@@ -10,16 +10,18 @@ export type TextFieldProps = Omit<
   AriaTextFieldProps,
   "className" | "children"
 > &
-  FieldText & { multiline?: boolean };
+  FieldText & { multiline?: boolean; placeholder?: string };
 
 export function TextField({
   label,
   description,
   isOptional,
   multiline = false,
+  placeholder,
   ...props
 }: TextFieldProps) {
   const { errors, validation } = useServerErrors(props.name);
+  const example = placeholder ? { placeholder } : {};
   return (
     <AriaTextField {...props} {...validation} className="ui-field">
       <FieldLayout
@@ -29,9 +31,9 @@ export function TextField({
         {...(isOptional && { isOptional })}
       >
         {multiline ? (
-          <TextArea className="ui-field-control ui-text-area" />
+          <TextArea className="ui-field-control ui-text-area" {...example} />
         ) : (
-          <Input className="ui-field-control" />
+          <Input className="ui-field-control" {...example} />
         )}
       </FieldLayout>
     </AriaTextField>

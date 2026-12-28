@@ -9,6 +9,7 @@ export function TextFieldExamples() {
     <Form errors={isRefused ? errors : undefined}>
       <TextField label="With a label" />
       <TextField label="With a description" description="A nickname is fine." />
+      <TextField label="With an example inside" placeholder="The Red Lion" />
       <TextField
         defaultValue="Two lines
 of text"

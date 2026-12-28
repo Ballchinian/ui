@@ -1,4 +1,9 @@
 @layer ui {
+  .ui-field-control::placeholder {
+    color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
+    opacity: 1;
+  }
+
   .ui-text-area {
     display: block;
     min-height: calc(4lh + 2 * var(--ui-space-1));

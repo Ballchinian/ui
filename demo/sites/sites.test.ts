@@ -44,6 +44,7 @@ const pairs = [
   { what: "quiet text", front: quietText, back: background, least: 4.5 },
   { what: "error", front: error, back: background, least: 4.5 },
   { what: "field text", front: onField, back: field, least: 4.5 },
+  { what: "placeholder", front: quietOnField, back: field, least: 4.5 },
   { what: "field border", front: quietOnField, back: field, least: 3 },
   { what: "tick", front: "var(--color-action)", back: field, least: 3 },
 ];
