@@ -8,9 +8,9 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "paths": {
-      "@ballchinian/ui": ["./src/index.ts"],
-      "@ballchinian/ui/react-router": ["./src/react-router/index.ts"],
-      "@ballchinian/ui/styles.css": ["./src/styles.css"]
+      "@ethannewiss/ui": ["./src/index.ts"],
+      "@ethannewiss/ui/react-router": ["./src/react-router/index.ts"],
+      "@ethannewiss/ui/styles.css": ["./src/styles.css"]
     },
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,

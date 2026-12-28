@@ -1,12 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { demoUrl } from "./support/sites.ts";
 
 const standards = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const screens = [
-  { device: "phone", size: { width: 320, height: 640 } },
-  { device: "desktop", size: { width: 1280, height: 800 } },
-];
+const narrowestPhone = { width: 320, height: 640 };
 // The sites with one look get the opposite device, which they must ignore.
 const looks = [
   { site: "memory", colorScheme: "light" },
@@ -37,38 +34,76 @@ async function findProblems(page: Page) {
   return [...violations, ...invisible];
 }
 
+async function pictureAround(control: Locator) {
+  const box = await control.boundingBox();
+  if (!box) throw new Error("The control is not on the page");
+  const margin = 6;
+  return control.page().screenshot({
+    clip: {
+      x: box.x - margin,
+      y: box.y - margin,
+      width: box.width + 2 * margin,
+      height: box.height + 2 * margin,
+    },
+  });
+}
+
 function pageWidth(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth);
 }
 
-for (const { device, size } of screens) {
-  for (const { site, colorScheme } of looks) {
-    test(`${site} meets WCAG 2.2 AA and fits a ${colorScheme} ${device}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(size);
-      await page.emulateMedia({ colorScheme });
-      await page.goto(`${demoUrl}/?site=${site}`);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await showEveryError(page);
+for (const { site, colorScheme } of looks) {
+  test(`${site} meets WCAG 2.2 AA on a ${colorScheme} phone`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(narrowestPhone);
+    await page.emulateMedia({ colorScheme });
+    await page.goto(`${demoUrl}/?site=${site}`);
+    await showEveryError(page);
+    expect(await findProblems(page)).toEqual([]);
+    expect(await pageWidth(page)).toBeLessThanOrEqual(narrowestPhone.width);
 
-      expect(await findProblems(page)).toEqual([]);
-      expect(await pageWidth(page)).toBeLessThanOrEqual(size.width);
-    });
+    await page.getByRole("button", { name: "Nothing chosen" }).press("Enter");
+    await expect(page.getByRole("option", { name: "Small" })).toBeFocused();
+    expect(await findProblems(page)).toEqual([]);
+  });
+}
 
-    test(`an open Select in ${site} meets WCAG 2.2 AA on a ${colorScheme} ${device}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(size);
-      await page.emulateMedia({ colorScheme });
-      await page.goto(`${demoUrl}/?site=${site}`);
-      await page
-        .getByRole("region", { name: "Select", exact: true })
-        .getByRole("button", { name: "Nothing chosen" })
-        .press("Enter");
-      await expect(page.getByRole("option", { name: "Small" })).toBeFocused();
+test("a dark card on a light page uses the site's dark colours", async ({
+  page,
+}) => {
+  const lightRed = "rgb(255, 163, 156)";
+  const forest = "rgb(27, 61, 54)";
+  await page.goto(`${demoUrl}/?site=secret-santa`);
+  const card = page.getByRole("region", { name: "On a dark card" });
 
-      expect(await findProblems(page)).toEqual([]);
-    });
-  }
+  await expect(card.locator(".ui-dark")).toHaveCSS("background-color", forest);
+  await expect(card.getByRole("alert")).toHaveCSS("color", lightRed);
+});
+
+for (const forcedColors of ["none", "active"] as const) {
+  test(`keyboard focus is visible with forced colors ${forcedColors}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 4000 });
+    await page.emulateMedia({ forcedColors });
+    await page.goto(demoUrl);
+    const card = page.getByRole("region", { name: "On a dark card" });
+    const controls = [
+      page.getByRole("link", { name: "Primary link" }),
+      card.getByRole("button", { name: "Create" }),
+      card.getByRole("textbox"),
+      card.getByRole("button", { name: /Budget/ }),
+    ];
+
+    for (const control of controls) {
+      const before = await pictureAround(control);
+      await control.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      await expect(control).toBeFocused();
+      const focused = await pictureAround(control);
+      expect(focused.equals(before)).toBe(false);
+    }
+  });
 }

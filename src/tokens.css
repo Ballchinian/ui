@@ -21,6 +21,7 @@
     --ui-forced-colors-outline: var(--ui-ring-width) solid transparent;
 
     --ui-quiet: 72%;
+    --ui-hover: 90%;
     --ui-delay-feedback: 0.3s;
   }
 

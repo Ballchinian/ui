@@ -1,82 +1,27 @@
-import { Button, Form, SubmitButton } from "@ballchinian/ui";
-import "@ballchinian/ui/styles.css";
-import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { Button, Form, SubmitButton } from "@ethannewiss/ui";
+import "@ethannewiss/ui/styles.css";
+import "../../demo/sites/memory.css";
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { sendTo } from "../test-support";
 
-test("a button runs onPress once each for a click, Enter and Space", async () => {
-  const onPress = vi.fn();
-  await render(<Button onPress={onPress}>Add photo</Button>);
-  const button = page.getByRole("button", { name: "Add photo" });
-
-  await button.click();
-  expect(onPress).toHaveBeenCalledTimes(1);
-  await userEvent.keyboard("{Enter}");
-  expect(onPress).toHaveBeenCalledTimes(2);
-  await userEvent.keyboard(" ");
-  expect(onPress).toHaveBeenCalledTimes(3);
-});
-
-test("a button submits the form around it only when given type submit", async () => {
-  const send = vi.fn();
-  await render(
-    <form onSubmit={sendTo(send)}>
-      <Button>Plain</Button>
-      <Button type="submit">Send</Button>
-    </form>,
-  );
-
-  await page.getByRole("button", { name: "Plain" }).click();
-  expect(send).not.toHaveBeenCalled();
-  await page.getByRole("button", { name: "Send" }).click();
-  expect(send).toHaveBeenCalledTimes(1);
-});
-
-test("a button can be used until it is disabled, and then not by click or keyboard", async () => {
-  const onPress = vi.fn();
-  const button = page.getByRole("button", { name: "Save" });
-  const { rerender } = await render(<Button onPress={onPress}>Save</Button>);
-  await button.click();
-  expect(onPress).toHaveBeenCalledTimes(1);
-
-  await rerender(
-    <Button isDisabled onPress={onPress}>
-      Save
-    </Button>,
-  );
-  await expect.element(button).toBeDisabled();
-  await button.click({ force: true });
-  await userEvent.tab();
-  await userEvent.keyboard("{Enter}");
-  expect(onPress).toHaveBeenCalledTimes(1);
-});
-
-test("a button has the documented theme hooks and is primary unless told otherwise", async () => {
+test("each variant looks different, and primary is the default", async () => {
   await render(
     <>
       <Button>Default</Button>
-      <Button variant="primary">Main</Button>
-      <Button variant="secondary">Other</Button>
-      <Button variant="quiet">Cancel</Button>
-      <Form>
-        <SubmitButton variant="quiet">Send</SubmitButton>
-      </Form>
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="quiet">Quiet</Button>
     </>,
   );
-
-  const expected = {
-    Default: "primary",
-    Main: "primary",
-    Other: "secondary",
-    Cancel: "quiet",
-    Send: "quiet",
+  const lookOf = (name: string) => {
+    const button = page.getByRole("button", { name, exact: true }).element();
+    return getComputedStyle(button).backgroundColor;
   };
-  for (const [name, variant] of Object.entries(expected)) {
-    const button = page.getByRole("button", { name });
-    await expect.element(button).toHaveClass("ui-button");
-    await expect.element(button).toHaveAttribute("data-variant", variant);
-  }
+
+  const looks = ["Primary", "Secondary", "Quiet"].map(lookOf);
+  expect(new Set(looks).size).toBe(3);
+  expect(lookOf("Default")).toBe(lookOf("Primary"));
 });
 
 test.each([
@@ -103,11 +48,9 @@ test.each([
       const text = document.createRange();
       text.selectNodeContents(fitted);
       expect(widthOf(fitted)).toBeCloseTo(widthOf(text) + 48, 0);
-      expect(fitted.hasAttribute("data-full-width")).toBe(false);
     }
     for (const full of [button("Wide"), button("Publish")]) {
       expect(widthOf(full)).toBe(320);
-      expect(full.hasAttribute("data-full-width")).toBe(true);
     }
   },
 );

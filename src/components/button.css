@@ -40,7 +40,7 @@
   }
 
   .ui-button:hover {
-    background: color-mix(in srgb, var(--ui-fill) 90%, black);
+    background: color-mix(in srgb, var(--ui-fill) var(--ui-hover), black);
   }
 
   .ui-button[data-variant="quiet"]:hover {

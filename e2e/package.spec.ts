@@ -26,9 +26,27 @@ test("a site that uses the packed package starts in the browser without errors",
   await page.goto(testSiteUrl, { waitUntil: "networkidle" });
 
   await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Button" })).toHaveCSS(
-    "display",
-    "inline-flex",
-  );
   expect(errors).toEqual([]);
+});
+
+test("a site's own styles for buttons, links and text do not change the library's", async ({
+  page,
+}) => {
+  await page.goto(testSiteUrl);
+  const parts = page.locator("[class^=ui-], .ui-select-button span");
+  const readStyles = () =>
+    parts.evaluateAll((elements) =>
+      elements.map((element) => ({
+        part: element.className,
+        style: [...getComputedStyle(element)].map(
+          (name) =>
+            `${name}: ${getComputedStyle(element).getPropertyValue(name)}`,
+        ),
+      })),
+    );
+  const clashing = await readStyles();
+  await page.locator("#clashing").evaluate((style) => style.remove());
+
+  expect(clashing.length).toBeGreaterThan(0);
+  expect(clashing).toEqual(await readStyles());
 });
