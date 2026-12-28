@@ -1,5 +1,11 @@
 # @ethannewiss/ui
 
+## 0.3.1
+
+### Patch Changes
+
+- 12b62b9: A button that was clicked while disabled works on the first click once it is enabled.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -57,8 +57,10 @@
   .ui-button[data-disabled] {
     background: var(--ui-fill);
     opacity: 0.45;
-    cursor: not-allowed;
     transform: none;
+
+    /* React Aria counts a click on a disabled button as unfinished, then ignores the next one. */
+    pointer-events: none;
   }
 
   .ui-button[data-sending] {
