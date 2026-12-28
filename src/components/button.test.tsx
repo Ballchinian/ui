@@ -1,7 +1,7 @@
 import { Button, Form, SubmitButton } from "@ethannewiss/ui";
 import "@ethannewiss/ui/styles.css";
 import "../../demo/sites/memory.css";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 
@@ -54,3 +54,23 @@ test.each([
     }
   },
 );
+
+test("a button clicked while disabled works on the first click once enabled", async () => {
+  const onPress = vi.fn();
+  const vote = (isDisabled: boolean) => (
+    <Button isDisabled={isDisabled} onPress={onPress}>
+      Vote
+    </Button>
+  );
+  const { rerender } = await render(vote(true));
+  const button = page.getByRole("button", { name: "Vote" });
+
+  await button.click({ force: true });
+  // React Aria takes 80 ms to end a press that the browser sent no click for.
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  expect(onPress).not.toHaveBeenCalled();
+
+  await rerender(vote(false));
+  await button.click();
+  expect(onPress).toHaveBeenCalledTimes(1);
+});
