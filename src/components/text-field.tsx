@@ -15,6 +15,7 @@ export type TextFieldProps = Omit<
 export function TextField({
   label,
   description,
+  isOptional,
   multiline = false,
   ...props
 }: TextFieldProps) {
@@ -25,6 +26,7 @@ export function TextField({
         errors={errors}
         label={label}
         {...(description && { description })}
+        {...(isOptional && { isOptional })}
       >
         {multiline ? (
           <TextArea className="ui-field-control ui-text-area" />
