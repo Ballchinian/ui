@@ -1,5 +1,6 @@
 @layer ui {
   .ui-button:focus-visible,
+  .ui-checkbox[data-focus-visible] .ui-checkbox-box,
   .ui-field-control:focus-visible {
     --ui-ring:
       0 0 0 var(--ui-ring-width) var(--color-background),

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ButtonExamples } from "./examples/button-examples";
-import { DarkCardExamples } from "./examples/dark-card-examples";
+import { CardExample } from "./examples/card-examples";
+import { CheckboxExamples } from "./examples/checkbox-examples";
 import { FormExamples } from "./examples/form-examples";
 import { RouterFormExamples } from "./examples/router-form-examples";
 import { SelectExamples } from "./examples/select-examples";
@@ -22,14 +23,20 @@ export function Demo() {
       <Section name="Select">
         <SelectExamples />
       </Section>
+      <Section name="Checkbox and CheckboxGroup">
+        <CheckboxExamples />
+      </Section>
       <Section name="Form, SubmitButton and FormError">
         <FormExamples />
       </Section>
       <Section name="RouterForm">
         <RouterFormExamples />
       </Section>
-      <Section name="On a dark card">
-        <DarkCardExamples />
+      <Section name="Light Card, QuietText and ButtonRow">
+        <CardExample />
+      </Section>
+      <Section name="Dark Card">
+        <CardExample variant="dark" />
       </Section>
     </main>
   );

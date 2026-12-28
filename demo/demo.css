@@ -25,24 +25,9 @@
     margin: 0;
   }
 
-  .demo-examples,
-  .demo-card {
+  .demo-examples {
     display: grid;
     gap: var(--ui-space-3);
-  }
-
-  .demo-examples {
     margin-block-start: var(--ui-space-2);
-  }
-
-  .demo-card {
-    padding: var(--ui-space-3);
-    border-radius: var(--ui-radius);
-  }
-
-  .demo-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ui-space-1);
   }
 }

@@ -30,7 +30,7 @@ const background = "var(--color-background)";
 const onField = "var(--color-on-field)";
 const field = "var(--color-field)";
 const quietText = mixed(text, "--ui-quiet", "transparent");
-const border = mixed(onField, "--ui-quiet", "transparent");
+const quietOnField = mixed(onField, "--ui-quiet", "transparent");
 const pairs = [
   ...["action", "secondary"].flatMap((name) => {
     const [front, back] = [`var(--color-on-${name})`, `var(--color-${name})`];
@@ -44,7 +44,18 @@ const pairs = [
   { what: "quiet text", front: quietText, back: background, least: 4.5 },
   { what: "error", front: error, back: background, least: 4.5 },
   { what: "field text", front: onField, back: field, least: 4.5 },
-  { what: "field border", front: border, back: field, least: 3 },
+  { what: "field border", front: quietOnField, back: field, least: 3 },
+  { what: "tick", front: "var(--color-action)", back: field, least: 3 },
+];
+// Only on a page, because a light card is not meant to sit inside a dark one.
+const lightCardPairs = [
+  {
+    what: "quiet text in a card",
+    front: quietOnField,
+    back: field,
+    least: 4.5,
+  },
+  { what: "error in a card", front: error, back: field, least: 4.5 },
 ];
 
 const siteStyle = document.createElement("style");
@@ -81,13 +92,18 @@ function contrast(probe: HTMLElement, front: string, back: string) {
   return (Math.max(fill, ink) + 0.05) / (Math.min(fill, ink) + 0.05);
 }
 
-function findUnreadable({ place = "", className = "", colorScheme = "" }) {
+function findUnreadable({
+  place = "",
+  className = "",
+  colorScheme = "",
+  checks = pairs,
+}) {
   const surface = document.createElement("div");
   surface.className = className;
   surface.style.colorScheme = colorScheme;
   const probe = surface.appendChild(document.createElement("span"));
   document.body.append(surface);
-  const problems = pairs.flatMap(({ what, front, back, least }) => {
+  const problems = checks.flatMap(({ what, front, back, least }) => {
     const ratio = contrast(probe, front, back);
     const problem = `${what} on a ${place}: ${ratio.toFixed(2)}, not ${least}`;
     return ratio < least ? [problem] : [];
@@ -121,7 +137,11 @@ test.each(sites)(
   ({ css }) => {
     const pages = showSite(css)
       .colorScheme.split(" ")
-      .map((colorScheme) => ({ place: `${colorScheme} page`, colorScheme }));
+      .map((colorScheme) => ({
+        place: `${colorScheme} page`,
+        colorScheme,
+        checks: [...pairs, ...lightCardPairs],
+      }));
     const surfaces = [...pages, { place: "dark card", className: "ui-dark" }];
 
     expect(surfaces.flatMap(findUnreadable)).toEqual([]);

@@ -17,6 +17,8 @@ async function showEveryError(page: Page) {
   for (const region of await fields.all()) {
     await region.getByRole("button", { name: "Show an error" }).click();
   }
+  await page.getByRole("button", { name: "Show the errors" }).click();
+  await expect(page.getByText("Pick at least one day.")).toBeVisible();
   await expect(page.getByText("That name is taken.")).toBeVisible();
   await expect(page.getByText("That size is sold out.")).toBeVisible();
 }
@@ -75,25 +77,40 @@ test("a dark card on a light page uses the site's dark colours", async ({
   const lightRed = "rgb(255, 163, 156)";
   const forest = "rgb(27, 61, 54)";
   await page.goto(`${demoUrl}/?site=secret-santa`);
-  const card = page.getByRole("region", { name: "On a dark card" });
+  const card = page.getByRole("region", { name: "Dark Card" });
 
   await expect(card.locator(".ui-dark")).toHaveCSS("background-color", forest);
   await expect(card.getByRole("alert")).toHaveCSS("color", lightRed);
 });
 
 for (const forcedColors of ["none", "active"] as const) {
+  test(`a ticked box looks ticked with forced colors ${forcedColors}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 800, height: 5000 });
+    await page.emulateMedia({ forcedColors });
+    await page.goto(demoUrl);
+    const label = page.getByText("Send me reminders");
+    await label.hover();
+    const empty = await pictureAround(label);
+    await label.click();
+    await expect(page.getByLabel("Send me reminders")).toBeChecked();
+    expect((await pictureAround(label)).equals(empty)).toBe(false);
+  });
+
   test(`keyboard focus is visible with forced colors ${forcedColors}`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 800, height: 4000 });
+    await page.setViewportSize({ width: 800, height: 5000 });
     await page.emulateMedia({ forcedColors });
     await page.goto(demoUrl);
-    const card = page.getByRole("region", { name: "On a dark card" });
+    const card = page.getByRole("region", { name: "Dark Card" });
     const controls = [
       page.getByRole("link", { name: "Primary link" }),
       card.getByRole("button", { name: "Create" }),
       card.getByRole("textbox"),
       card.getByRole("button", { name: /Budget/ }),
+      card.getByRole("checkbox"),
     ];
 
     for (const control of controls) {

@@ -1,0 +1,8 @@
+@layer ui {
+  .ui-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-1);
+    align-items: center;
+  }
+}

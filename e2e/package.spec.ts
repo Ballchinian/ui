@@ -2,7 +2,18 @@ import { expect, test } from "@playwright/test";
 import { testSiteUrl } from "./support/sites.ts";
 
 const heading = "The package loaded";
-const components = ["Button", "ButtonLink", "FormError", "TextField", "Select"];
+const components = [
+  "Button",
+  "ButtonLink",
+  "ButtonRow",
+  "Card",
+  "Checkbox",
+  "CheckboxGroup",
+  "FormError",
+  "QuietText",
+  "Select",
+  "TextField",
+];
 
 test("a site that uses the packed package renders on its server", async ({
   request,

@@ -2,6 +2,10 @@
   /* Drops a site's own styles for elements such as p, label and button. */
   :where(
     .ui-button,
+    .ui-button-row,
+    .ui-card,
+    .ui-checkbox,
+    .ui-checkbox-box,
     .ui-field,
     .ui-field-label,
     .ui-field-description,
@@ -10,6 +14,7 @@
     .ui-field-control,
     .ui-form,
     .ui-form-error,
+    .ui-quiet-text,
     .ui-select-button > span,
     .ui-select-options,
     .ui-select-option
