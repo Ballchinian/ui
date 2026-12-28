@@ -7,7 +7,7 @@
     "start": "react-router-serve ./build/server/index.js"
   },
   "dependencies": {
-    "@ethannewiss/ui": "file:./ethannewiss-ui.tgz",
+    "@ethannewiss/ui": "file:..",
     "@react-router/node": "8.5.5",
     "@react-router/serve": "8.5.5",
     "isbot": "5.2.8",

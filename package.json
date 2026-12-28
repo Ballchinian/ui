@@ -28,17 +28,16 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "vite demo",
     "build": "tsdown",
-    "prepack": "pnpm build",
-    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:package",
+    "prepack": "npm run build",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:package",
     "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
     "start:demo": "vite build demo && vite preview demo",
-    "start:test-site": "pnpm pack --out test-site/ethannewiss-ui.tgz && cd test-site && pnpm install && pnpm build && pnpm start",
+    "start:test-site": "npm run build && cd test-site && npm install --no-package-lock .. && npm run build && npm start",
     "typecheck": "tsc",
-    "lint": "pnpm lint:code && pnpm lint:css",
+    "lint": "npm run lint:code && npm run lint:css",
     "lint:code": "biome check .",
     "lint:css": "stylelint \"{src,demo}/**/*.css\"",
     "format": "biome check --write .",
