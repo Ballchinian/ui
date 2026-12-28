@@ -1,5 +1,16 @@
 # @ethannewiss/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- dc5da2d: Select opens the browser's own list, which makes a site that uses it about 42 KB smaller. It no longer takes React Aria's other options, such as `disabledKeys`.
+- 247c99d: TextField can show a short example inside the empty box, with `placeholder`.
+
+### Patch Changes
+
+- 5d0f958: One click on a form's button is enough, even when an error message appears or goes and moves the button.
+
 ## 0.2.0
 
 ### Minor Changes
