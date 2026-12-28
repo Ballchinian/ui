@@ -1,5 +1,12 @@
 # @ethannewiss/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 17eb0c1: New components: Card, Checkbox, CheckboxGroup, QuietText and ButtonRow.
+- f8300af: TextField and Select can be marked as optional, and an icon in a button has space beside it.
+
 ## 0.1.1
 
 ### Patch Changes
