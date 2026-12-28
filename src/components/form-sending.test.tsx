@@ -1,6 +1,9 @@
+import { Form, SubmitButton, TextField } from "@ethannewiss/ui";
+import "@ethannewiss/ui/styles.css";
+import "../../demo/sites/memory.css";
 import { cloneElement } from "react";
 import { expect, test, vi } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { email, OrderForm, publish, save, sendTo, size } from "../test-support";
 
@@ -96,4 +99,61 @@ test("SubmitButton keeps focus while the form is sent, so Enter works again afte
   await userEvent.keyboard("{Enter}");
   expect(send).toHaveBeenCalledTimes(2);
   expect(send).toHaveBeenLastCalledWith({ ...filled, intent: "publish" });
+});
+
+test("an empty form moves focus to its first field, then to the menu after it", async () => {
+  const send = vi.fn();
+  await render(
+    <OrderForm startEmail="" startSize={null} onSubmit={sendTo(send)} />,
+  );
+  await save.click();
+  await expect.element(email).toHaveFocus();
+  await expect.element(size).toHaveAccessibleDescription(/\S/);
+
+  await userEvent.type(email, "a@b.com");
+  await save.click();
+  await expect.element(size).toHaveFocus();
+
+  await size.selectOptions("Small");
+  await expect.element(size).not.toHaveAccessibleDescription(/\S/);
+  await save.click();
+  expect(send).toHaveBeenCalledExactlyOnceWith(filled);
+});
+
+const story = page.getByRole("textbox", { name: "Story" });
+
+function StoryForm({ send }: { send: (fields: object) => void }) {
+  return (
+    <Form onSubmit={sendTo(send)}>
+      <TextField
+        label="Story"
+        name="story"
+        isRequired
+        validate={(text) => (text === "short" ? "Write some more." : true)}
+      />
+      <SubmitButton>Save</SubmitButton>
+    </Form>
+  );
+}
+
+test("one click sends a corrected form, though its error message goes and the button moves", async () => {
+  const send = vi.fn();
+  await render(<StoryForm send={send} />);
+  await save.click();
+  await expect.element(story).toHaveAccessibleDescription(/\S/);
+
+  await userEvent.type(story, "Once upon a time");
+  await save.click();
+  expect(send).toHaveBeenCalledExactlyOnceWith({ story: "Once upon a time" });
+  await expect.element(story).not.toHaveAccessibleDescription(/\S/);
+});
+
+test("one click checks the form and moves to the problem, though an error message appears and the button moves", async () => {
+  const send = vi.fn();
+  await render(<StoryForm send={send} />);
+  await userEvent.type(story, "short");
+  await save.click();
+  await expect.element(story).toHaveAccessibleDescription(/some more/);
+  await expect.element(story).toHaveFocus();
+  expect(send).not.toHaveBeenCalled();
 });
