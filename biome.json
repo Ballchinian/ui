@@ -6,7 +6,9 @@
       "!**/dist",
       "!**/build",
       "!playwright-report",
-      "!test-results"
+      "!test-results",
+      "!.changeset/*.md",
+      "!CHANGELOG.md"
     ]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 80 },
