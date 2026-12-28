@@ -6,10 +6,10 @@ The buttons, text boxes, menus and forms my websites share. Every site has the s
 
 ## Using it
 
-It needs React 19 and React Aria Components. React Router 8 is only needed for `@ethannewiss/ui/react-router`.
+It needs React 19. React Aria Components is installed along with it. React Router 8 is only needed for `@ethannewiss/ui/react-router`.
 
 ```
-npm install @ethannewiss/ui react-aria-components
+npm install @ethannewiss/ui
 ```
 
 Set the site's eight colours in one file. `light-dark()` gives a light and a dark value, and `color-scheme` says which the page uses: `light`, `dark`, or `light dark` to follow the visitor's device.
