@@ -1,4 +1,4 @@
-import { Form, SubmitButton, TextField } from "@ballchinian/ui";
+import { Form, SubmitButton, TextField } from "@ethannewiss/ui";
 import { cloneElement } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";

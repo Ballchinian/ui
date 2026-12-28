@@ -1,5 +1,5 @@
-import { Button } from "@ballchinian/ui";
-import { ButtonLink } from "@ballchinian/ui/react-router";
+import { Button } from "@ethannewiss/ui";
+import { ButtonLink } from "@ethannewiss/ui/react-router";
 
 export function ButtonExamples() {
   return (

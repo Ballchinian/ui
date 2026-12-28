@@ -1,5 +1,5 @@
-import { Button, Form, Select, TextField } from "@ballchinian/ui";
-import "@ballchinian/ui/styles.css";
+import { Button, Form, Select, TextField } from "@ethannewiss/ui";
+import "@ethannewiss/ui/styles.css";
 import type { ReactNode } from "react";
 import { expect, test } from "vitest";
 import { type Locator, page, userEvent } from "vitest/browser";

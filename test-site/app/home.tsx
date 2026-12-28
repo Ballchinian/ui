@@ -1,5 +1,5 @@
-import { Button, FormError, Select, TextField } from "@ballchinian/ui";
-import { ButtonLink, RouterForm } from "@ballchinian/ui/react-router";
+import { Button, FormError, Select, TextField } from "@ethannewiss/ui";
+import { ButtonLink, RouterForm } from "@ethannewiss/ui/react-router";
 
 const sizes = [{ id: "s", label: "Small" }];
 

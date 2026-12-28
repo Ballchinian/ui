@@ -1,5 +1,5 @@
-import { Button, Form, SubmitButton } from "@ballchinian/ui";
-import "@ballchinian/ui/styles.css";
+import { Button, Form, SubmitButton } from "@ethannewiss/ui";
+import "@ethannewiss/ui/styles.css";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

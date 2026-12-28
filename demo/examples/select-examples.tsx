@@ -1,4 +1,4 @@
-import { Button, Form, Select } from "@ballchinian/ui";
+import { Button, Form, Select } from "@ethannewiss/ui";
 import { useState } from "react";
 
 const sizes = [

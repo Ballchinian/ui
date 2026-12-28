@@ -1,4 +1,4 @@
-import { TextField } from "@ballchinian/ui";
+import { TextField } from "@ethannewiss/ui";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

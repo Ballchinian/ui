@@ -1,4 +1,4 @@
-import "@ballchinian/ui/styles.css";
+import "@ethannewiss/ui/styles.css";
 import { Links, Outlet, Scripts } from "react-router";
 
 export default function Root() {

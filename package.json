@@ -1,5 +1,5 @@
 {
-  "name": "@ballchinian/ui",
+  "name": "@ethannewiss/ui",
   "version": "0.0.0",
   "description": "React components shared by my websites",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:package",
     "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
     "start:demo": "vite build demo && vite preview demo",
-    "start:test-site": "pnpm build && pnpm pack --out test-site/ballchinian-ui.tgz && cd test-site && pnpm install && pnpm build && pnpm start",
+    "start:test-site": "pnpm build && pnpm pack --out test-site/ethannewiss-ui.tgz && cd test-site && pnpm install && pnpm build && pnpm start",
     "typecheck": "tsc",
     "lint": "pnpm lint:code && pnpm lint:css",
     "lint:code": "biome check .",

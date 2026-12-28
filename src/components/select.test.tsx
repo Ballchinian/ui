@@ -1,4 +1,4 @@
-import { Select, type SelectProps } from "@ballchinian/ui";
+import { Select, type SelectProps } from "@ethannewiss/ui";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

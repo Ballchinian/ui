@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import "@ballchinian/ui/styles.css";
+import "@ethannewiss/ui/styles.css";
 import { Demo } from "./demo";
 import { saveName } from "./examples/save-name";
 
