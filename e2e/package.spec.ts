@@ -44,7 +44,7 @@ test("a site's own styles for buttons, links and text do not change the library'
   page,
 }) => {
   await page.goto(testSiteUrl);
-  const parts = page.locator("[class^=ui-], .ui-select-button span");
+  const parts = page.locator("[class^=ui-], .ui-select option");
   const readStyles = () =>
     parts.evaluateAll((elements) =>
       elements.map((element) => ({

@@ -72,9 +72,7 @@ function useFocusOnError(errors: FormErrors | undefined) {
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (!errors?.fields) return;
-    form.current
-      ?.querySelector<HTMLElement>("[aria-invalid=true], [data-invalid] button")
-      ?.focus();
+    form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
   }, [errors]);
   return form;
 }

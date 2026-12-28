@@ -25,7 +25,7 @@ const sizes = [
   { id: "l", label: "Large" },
 ];
 export const email = page.getByRole("textbox", { name: /Email/ });
-export const size = page.getByRole("button", { name: /Size/ });
+export const size = page.getByRole("combobox", { name: /Size/ });
 export const save = page.getByRole("button", { name: "Save" });
 export const publish = page.getByRole("button", { name: "Publish" });
 export const bothFields = [

@@ -1,6 +1,6 @@
-import { Select } from "@ethannewiss/ui";
+import { Form, Select, SubmitButton } from "@ethannewiss/ui";
 import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { sendTo } from "../test-support";
 
@@ -10,23 +10,27 @@ const colours = [
   { id: "c-3", label: "Blue" },
 ];
 
-test("an option chosen by keyboard shows its label and sends its id", async () => {
+test("a chosen option sends its id, and choosing nothing sends an empty answer", async () => {
   const send = vi.fn();
+  const onChange = vi.fn();
   await render(
-    <form onSubmit={sendTo(send)}>
-      <Select label="Colour" name="colour" options={colours} />
-      <button type="submit">Send</button>
-    </form>,
+    <Form onSubmit={sendTo(send)}>
+      <Select
+        label="Colour"
+        name="colour"
+        options={colours}
+        onChange={onChange}
+      />
+      <SubmitButton>Send</SubmitButton>
+    </Form>,
   );
-  const control = page.getByRole("button", { name: /Colour/ });
+  const submit = page.getByRole("button", { name: "Send" });
 
-  await userEvent.tab();
-  await userEvent.keyboard("{Enter}");
-  await expect.element(page.getByRole("option", { name: "Red" })).toBeVisible();
-  await userEvent.keyboard("{End}{Enter}");
-  await expect.element(control).toHaveTextContent("Blue");
+  await submit.click();
+  expect(send).toHaveBeenLastCalledWith({ colour: "" });
 
-  await userEvent.tab();
-  await userEvent.keyboard("{Enter}");
-  expect(send).toHaveBeenCalledExactlyOnceWith({ colour: "c-3" });
+  await page.getByLabelText("Colour").selectOptions("Blue");
+  await submit.click();
+  expect(onChange).toHaveBeenCalledExactlyOnceWith("c-3");
+  expect(send).toHaveBeenLastCalledWith({ colour: "c-3" });
 });

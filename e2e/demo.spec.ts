@@ -64,10 +64,6 @@ for (const { site, colorScheme } of looks) {
     await showEveryError(page);
     expect(await findProblems(page)).toEqual([]);
     expect(await pageWidth(page)).toBeLessThanOrEqual(narrowestPhone.width);
-
-    await page.getByRole("button", { name: "Nothing chosen" }).press("Enter");
-    await expect(page.getByRole("option", { name: "Small" })).toBeFocused();
-    expect(await findProblems(page)).toEqual([]);
   });
 }
 
@@ -109,7 +105,7 @@ for (const forcedColors of ["none", "active"] as const) {
       page.getByRole("link", { name: "Primary link" }),
       card.getByRole("button", { name: "Create" }),
       card.getByRole("textbox"),
-      card.getByRole("button", { name: /Budget/ }),
+      card.getByRole("combobox"),
       card.getByRole("checkbox"),
     ];
 
