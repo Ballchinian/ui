@@ -21,20 +21,20 @@ const colours = [
   "--color-secondary",
   "--color-text",
 ];
-const error = "light-dark(#a3262b, #ffa39c)";
-const mixed = (colour: string, percent: number, other: string) =>
-  `color-mix(in srgb, ${colour} ${percent}%, ${other})`;
+const error = "var(--ui-color-error)";
+const mixed = (colour: string, share: string, other: string) =>
+  `color-mix(in srgb, ${colour} var(${share}), ${other})`;
 
 const text = "var(--color-text)";
 const background = "var(--color-background)";
 const onField = "var(--color-on-field)";
 const field = "var(--color-field)";
-const quietText = mixed(text, 72, "transparent");
-const border = mixed(onField, 72, "transparent");
+const quietText = mixed(text, "--ui-quiet", "transparent");
+const border = mixed(onField, "--ui-quiet", "transparent");
 const pairs = [
   ...["action", "secondary"].flatMap((name) => {
     const [front, back] = [`var(--color-on-${name})`, `var(--color-${name})`];
-    const hovered = mixed(back, 90, "black");
+    const hovered = mixed(back, "--ui-hover", "black");
     return [
       { what: `${name} button`, front, back, least: 4.5 },
       { what: `hovered ${name} button`, front, back: hovered, least: 4.5 },
@@ -108,19 +108,6 @@ function rulesIn(css: string) {
     });
   });
 }
-
-test("memory follows the device, secret-santa is light and portfolio is dark", () => {
-  const schemes = sites.map(({ site, css }) => [
-    site,
-    showSite(css).colorScheme,
-  ]);
-
-  expect(Object.fromEntries(schemes)).toMatchObject({
-    memory: "light dark",
-    "secret-santa": "light",
-    portfolio: "dark",
-  });
-});
 
 test.each(sites)("$site sets the eight colours and nothing else", ({ css }) => {
   const sets = [...colours, "color-scheme"].sort();

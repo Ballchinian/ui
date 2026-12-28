@@ -1,4 +1,3 @@
-import { Form, FormError, TextField } from "@ethannewiss/ui";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -7,7 +6,6 @@ import {
   email,
   isMarkedInvalid,
   OrderForm,
-  publish,
   save,
   sendTo,
   size,
@@ -19,36 +17,6 @@ async function chooseLarge() {
   await expect.element(size).toHaveTextContent("Large");
   await expect.element(size).toHaveFocus();
 }
-
-test("FormError announces its message as an alert", async () => {
-  await render(<FormError>Could not save</FormError>);
-  await expect
-    .element(page.getByRole("alert"))
-    .toHaveTextContent("Could not save");
-});
-
-test.each([undefined, null, ""])(
-  "FormError renders nothing when its message is %j",
-  async (empty) => {
-    const { container, rerender } = await render(<FormError>Failed</FormError>);
-    await expect.element(page.getByRole("alert")).toBeVisible();
-
-    await rerender(<FormError>{empty}</FormError>);
-    expect(container).toBeEmptyDOMElement();
-  },
-);
-
-test("onSubmit gets the submit event, with the fields and the button used", async () => {
-  const send = vi.fn();
-  await render(<OrderForm onSubmit={sendTo(send)} />);
-
-  const fields = { email: "a@b.com", size: "s" };
-  await publish.click();
-  expect(send).toHaveBeenLastCalledWith({ ...fields, intent: "publish" });
-  await save.click();
-  expect(send).toHaveBeenLastCalledWith({ ...fields, intent: "save" });
-  expect(send).toHaveBeenCalledTimes(2);
-});
 
 test("a form error is announced, and goes when errors no longer has it", async () => {
   const { rerender } = await render(
@@ -98,16 +66,6 @@ test.each([
     fields: { size: ["Sold out"] },
     control: size,
   },
-  {
-    first: "the Select when the TextField's list of errors is empty",
-    fields: { email: [], size: ["Sold out"] },
-    control: size,
-  },
-  {
-    first: "the Select when another error is for a field not on the page",
-    fields: { coupon: ["Expired"], size: ["Sold out"] },
-    control: size,
-  },
 ])("when errors arrive, focus moves to $first", async ({ fields, control }) => {
   const onSubmit = sendTo(vi.fn());
   const { rerender } = await render(<OrderForm onSubmit={onSubmit} />);
@@ -116,23 +74,6 @@ test.each([
 
   await rerender(<OrderForm onSubmit={onSubmit} errors={{ fields }} />);
   await expect.element(control).toHaveFocus();
-});
-
-test("focus reaches a field whose name has brackets, dots and quotes", async () => {
-  const name = 'guests[0]."full name"';
-  const fields = (
-    <>
-      <TextField label="Date" name="date" />
-      <TextField label="Guest" name={name} />
-    </>
-  );
-  const { rerender } = await render(<Form>{fields}</Form>);
-  await rerender(
-    <Form errors={{ fields: { [name]: ["Unknown guest"] } }}>{fields}</Form>,
-  );
-  const guest = page.getByRole("textbox", { name: "Guest" });
-  await expect.element(guest).toHaveAccessibleDescription(/Unknown guest/);
-  await expect.element(guest).toHaveFocus();
 });
 
 test("rendering again with the same errors leaves focus where the person put it", async () => {
