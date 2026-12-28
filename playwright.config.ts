@@ -12,11 +12,11 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [
     {
-      command: `pnpm start:demo --port ${new URL(demoUrl).port} --strictPort`,
+      command: `npm run start:demo -- --port ${new URL(demoUrl).port} --strictPort`,
       url: demoUrl,
     },
     {
-      command: "pnpm start:test-site",
+      command: "npm run start:test-site",
       url: testSiteUrl,
       env: { PORT: new URL(testSiteUrl).port },
     },

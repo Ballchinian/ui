@@ -15,6 +15,7 @@
   "linter": {
     "domains": { "react": "recommended", "types": "recommended" },
     "rules": {
+      "correctness": { "noUndeclaredDependencies": "error" },
       "suspicious": { "noExplicitAny": "error" },
       "style": {
         "noNonNullAssertion": "error",
