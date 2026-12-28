@@ -29,12 +29,22 @@ export function FieldLayout(props: FieldLayoutProps) {
   return (
     <>
       <Label className="ui-field-label">
-        {label}
-        {isOptional && <span className="ui-field-optional"> (optional)</span>}
+        <LabelText label={label} isOptional={isOptional} />
       </Label>
       <FieldDescription>{description}</FieldDescription>
       {children}
       <FieldErrorText errors={errors} />
+    </>
+  );
+}
+
+type LabelTextProps = { label: string; isOptional: boolean | undefined };
+
+export function LabelText({ label, isOptional }: LabelTextProps) {
+  return (
+    <>
+      {label}
+      {isOptional && <span className="ui-field-optional"> (optional)</span>}
     </>
   );
 }

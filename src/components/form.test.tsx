@@ -12,10 +12,8 @@ import {
 } from "../test-support";
 
 async function chooseLarge() {
-  await size.click();
-  await page.getByRole("option", { name: "Large" }).click();
-  await expect.element(size).toHaveTextContent("Large");
-  await expect.element(size).toHaveFocus();
+  await size.selectOptions("Large");
+  (size.element() as HTMLElement).focus();
 }
 
 test("a form error is announced, and goes when errors no longer has it", async () => {

@@ -1,6 +1,7 @@
 import {
   createContext,
   type FormEvent,
+  type MouseEvent,
   type ReactNode,
   useContext,
   useEffect,
@@ -43,6 +44,8 @@ export function Form(props: FormProps) {
       {...formProps}
       className="ui-form"
       ref={form}
+      onClickCapture={focusClickedButton}
+      onMouseDownCapture={holdFocusWhilePressing}
       onSubmit={handleSubmit}
     >
       <FormError>{errors?.form}</FormError>
@@ -68,13 +71,24 @@ export function FormError({ children }: { children: ReactNode }) {
   ) : null;
 }
 
+// Leaving a field shows or hides its error. During a press, that moves the button away from the mouse.
+function holdFocusWhilePressing(event: MouseEvent) {
+  if (findButton(event)) event.preventDefault();
+}
+
+function focusClickedButton(event: MouseEvent) {
+  findButton(event)?.focus({ focusVisible: false, preventScroll: true });
+}
+
+function findButton({ target }: MouseEvent) {
+  return target instanceof Element ? target.closest("button") : null;
+}
+
 function useFocusOnError(errors: FormErrors | undefined) {
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (!errors?.fields) return;
-    form.current
-      ?.querySelector<HTMLElement>("[aria-invalid=true], [data-invalid] button")
-      ?.focus();
+    form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
   }, [errors]);
   return form;
 }

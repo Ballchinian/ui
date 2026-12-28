@@ -1,38 +1,38 @@
 @layer ui {
-  .ui-select-button {
-    display: flex;
-    gap: var(--ui-space-1);
+  .ui-select {
+    display: grid;
     align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-  }
-
-  .ui-select-options {
-    box-sizing: border-box;
-    overflow: auto;
-    width: var(--trigger-width);
-    border: var(--ui-border-width) solid
-      color-mix(in srgb, var(--color-on-field) var(--ui-quiet), transparent);
-    border-radius: var(--ui-radius);
-    background: var(--color-field);
     color: var(--color-on-field);
-    font-size: var(--ui-text);
-    line-height: var(--ui-line-height);
   }
 
-  .ui-select-option {
-    padding: var(--ui-space-1) var(--ui-space-2);
+  .ui-select > * {
+    grid-area: 1 / 1;
+  }
+
+  .ui-select > select {
+    padding-inline-end: calc(2 * var(--ui-space-2) + 0.75rem);
+    text-overflow: ellipsis;
+    appearance: none;
     cursor: pointer;
   }
 
-  .ui-select-option[data-selected] {
-    font-weight: 700;
+  .ui-select:has(:disabled) {
+    opacity: 0.45;
   }
 
-  .ui-select-option[data-focused] {
-    outline: var(--ui-forced-colors-outline);
-    outline-offset: calc(-1 * var(--ui-ring-width));
-    background: var(--color-action);
-    color: var(--color-on-action);
+  .ui-select > select:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .ui-select > svg {
+    justify-self: end;
+    margin-inline-end: var(--ui-space-2);
+    pointer-events: none;
+  }
+
+  .ui-select option {
+    background-color: var(--color-field);
+    color: var(--color-on-field);
   }
 }

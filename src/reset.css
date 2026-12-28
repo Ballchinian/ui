@@ -15,9 +15,8 @@
     .ui-form,
     .ui-form-error,
     .ui-quiet-text,
-    .ui-select-button > span,
-    .ui-select-options,
-    .ui-select-option
+    .ui-select,
+    .ui-select option
   ) {
     all: revert;
   }
