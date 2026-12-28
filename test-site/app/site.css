@@ -1,0 +1,24 @@
+@layer tokens, base, ui, components, features;
+
+@layer tokens {
+  :root,
+  .ui-dark {
+    color-scheme: light;
+
+    --color-background: #fff;
+    --color-text: #111;
+    --color-action: #004;
+    --color-on-action: #fff;
+    --color-secondary: #dde;
+    --color-on-secondary: #004;
+    --color-field: #fff;
+    --color-on-field: #111;
+  }
+}
+
+@layer base {
+  body {
+    color: var(--color-text);
+    font-family: Georgia, serif;
+  }
+}
