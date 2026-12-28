@@ -1,0 +1,8 @@
+@layer ui {
+  .ui-quiet-text {
+    margin: 0;
+    color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
+    font-size: var(--ui-text);
+    line-height: var(--ui-line-height);
+  }
+}

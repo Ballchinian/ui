@@ -34,26 +34,31 @@ Set the site's eight colours in one file. `light-dark()` gives a light and a dar
 }
 ```
 
-Load that file, then the library's styles, then use the components. Add the `ui-dark` class to any card that should be dark.
+Load that file, then the library's styles, then use the components.
 
 Light means `#cbcbcb` or lighter, and dark means `#4b4b4b` or darker. Between those greys neither error red is readable, so avoid backgrounds there. For a coloured background, use a [contrast checker](https://webaim.org/resources/contrastchecker/): the reds are `#a3262b` on light and `#ffa39c` on dark, and each needs at least 4.5 to 1.
 
 ```tsx
 import "./colours.css";
 import "@ethannewiss/ui/styles.css";
-import { Button, TextField } from "@ethannewiss/ui";
+import { Button, Card, TextField } from "@ethannewiss/ui";
 
-<TextField label="Name" description="A nickname is fine." />
-<Button variant="secondary">Join</Button>
+<Card variant="dark">
+  <TextField label="Name" description="A nickname is fine." />
+  <Button variant="secondary">Join</Button>
+</Card>;
 ```
 
 ## Features
 
 - **Buttons** come in three strengths: a main one, a second one, and a quiet one that is only text. Any of them can fill the width of the page. A link can look like a button too.
 - **Text boxes** have a label, an optional hint and a place for an error. They can hold one line or several.
+- **Checkboxes** work alone, such as for agreeing to terms, or in a group to pick several things.
 - **Menus** let people pick one option from a list, by mouse, touch or keyboard.
 - **Forms** show what went wrong beside the box it belongs to, and move people to the first problem. While a form is sending, a second press does nothing.
-- **Dark cards** can sit on a light page. Everything inside switches to colours that are readable on dark.
+- **Cards** group things together on a light or a dark background. On a dark one, everything inside switches to colours that are readable on dark.
+- **Quiet text** is slightly faded, for anything less important.
+- **Button rows** keep buttons side by side, and wrap onto a new line on a phone.
 
 ## Findings
 

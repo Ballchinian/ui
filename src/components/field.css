@@ -11,6 +11,11 @@
     font-weight: 700;
   }
 
+  .ui-field-optional {
+    font-weight: 400;
+  }
+
+  .ui-field-optional,
   .ui-field-description {
     color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
   }

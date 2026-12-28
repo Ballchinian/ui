@@ -19,7 +19,13 @@ export type SelectProps = Omit<
 > &
   FieldText & { options: SelectOption[] };
 
-export function Select({ label, description, options, ...props }: SelectProps) {
+export function Select({
+  label,
+  description,
+  isOptional,
+  options,
+  ...props
+}: SelectProps) {
   const { errors, validation } = useServerErrors(props.name);
   return (
     <AriaSelect {...props} {...validation} className="ui-field">
@@ -27,6 +33,7 @@ export function Select({ label, description, options, ...props }: SelectProps) {
         errors={errors}
         label={label}
         {...(description && { description })}
+        {...(isOptional && { isOptional })}
       >
         <Button className="ui-field-control ui-select-button">
           <SelectValue />

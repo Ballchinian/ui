@@ -13,8 +13,11 @@
     --ui-space-1: 0.5rem;
     --ui-space-2: 1rem;
     --ui-space-3: 1.5rem;
+    --ui-space-4: 2rem;
 
     --ui-radius: 14px;
+    --ui-radius-small: 5px;
+    --ui-radius-large: 28px;
     --ui-border-width: 1px;
     --ui-ring-width: 2px;
     --ui-forced-colors-outline: var(--ui-ring-width) solid transparent;

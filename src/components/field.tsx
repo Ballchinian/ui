@@ -2,7 +2,11 @@ import { createContext, type ReactNode, useContext } from "react";
 import { FieldError, Label, Text } from "react-aria-components";
 
 export type FieldErrors = Record<string, string[]>;
-export type FieldText = { label: string; description?: string };
+export type FieldText = {
+  label: string;
+  description?: string;
+  isOptional?: boolean;
+};
 
 type FieldLayoutProps = FieldText & { errors: string[]; children: ReactNode };
 
@@ -21,19 +25,32 @@ export function useServerErrors(name: string | undefined) {
 }
 
 export function FieldLayout(props: FieldLayoutProps) {
-  const { label, description, errors, children } = props;
+  const { label, description, isOptional, errors, children } = props;
   return (
     <>
-      <Label className="ui-field-label">{label}</Label>
-      {description && (
-        <Text className="ui-field-description" slot="description">
-          {description}
-        </Text>
-      )}
+      <Label className="ui-field-label">
+        {label}
+        {isOptional && <span className="ui-field-optional"> (optional)</span>}
+      </Label>
+      <FieldDescription>{description}</FieldDescription>
       {children}
-      <FieldError className="ui-field-error">
-        {errors.length > 0 ? errors.join(" ") : undefined}
-      </FieldError>
+      <FieldErrorText errors={errors} />
     </>
+  );
+}
+
+export function FieldDescription(props: { children: string | undefined }) {
+  return props.children ? (
+    <Text className="ui-field-description" slot="description">
+      {props.children}
+    </Text>
+  ) : null;
+}
+
+export function FieldErrorText({ errors }: { errors: string[] }) {
+  return (
+    <FieldError className="ui-field-error">
+      {errors.length > 0 ? errors.join(" ") : undefined}
+    </FieldError>
   );
 }

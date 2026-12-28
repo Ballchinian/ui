@@ -3,6 +3,7 @@
     --ui-fill: var(--color-action);
 
     display: inline-flex;
+    gap: var(--ui-space-1);
     box-sizing: border-box;
     align-items: center;
     justify-content: center;

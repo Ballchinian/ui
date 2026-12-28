@@ -1,0 +1,14 @@
+@layer ui {
+  .ui-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-4);
+    border-radius: var(--ui-radius-large);
+  }
+
+  .ui-card:not(.ui-dark) {
+    background: var(--color-field);
+    color: var(--color-on-field);
+  }
+}
