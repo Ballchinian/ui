@@ -6,8 +6,60 @@ updates:
       - /test-site
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+    # a week for a bad release to be noticed and pulled, security updates skip the wait
+    cooldown:
+      default-days: 7
+    # open major updates count towards this, and at the default of 5 they could hold up the weekly group
+    open-pull-requests-limit: 10
+    # keeps the peer dependency ranges as wide as they are, so sites are not forced to update
+    versioning-strategy: increase-if-necessary
     groups:
       security:
         applies-to: security-updates
-        patterns: ["*"]
+        patterns:
+          - "*"
+      patch-and-minor:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - patch
+          - minor
+      react-major:
+        applies-to: version-updates
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - major
+      react-router-major:
+        applies-to: version-updates
+        patterns:
+          - react-router
+          - "@react-router/*"
+        update-types:
+          - major
+      vite-major:
+        applies-to: version-updates
+        patterns:
+          - vite
+          - "@vitejs/*"
+        update-types:
+          - major
+      vitest-major:
+        applies-to: version-updates
+        patterns:
+          - vitest
+          - "@vitest/*"
+          - vitest-browser-react
+        update-types:
+          - major
+      stylelint-major:
+        applies-to: version-updates
+        patterns:
+          - stylelint
+          - stylelint-*
+        update-types:
+          - major
