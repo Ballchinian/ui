@@ -42,7 +42,8 @@
     "lint:css": "stylelint \"{src,demo}/**/*.css\"",
     "format": "biome check --write .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "version-packages": "changeset version && npm install --package-lock-only"
   },
   "peerDependencies": {
     "react": "^19.0.0",

@@ -2,15 +2,63 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has-changesets: ${{ steps.plan.outputs.has-changesets }}
+      new-tag: ${{ steps.plan.outputs.new-tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: plan
+        run: |
+          if compgen -G ".changeset/*.md" > /dev/null; then
+            echo "has-changesets=true" >> "$GITHUB_OUTPUT"
+          fi
+          tag="v$(node -p 'require("./package.json").version')"
+          if [ -z "$(git tag --list "$tag")" ]; then
+            echo "new-tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+
+  version:
+    needs: plan
+    if: needs.plan.outputs.has-changesets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # the changelog names the commit that added each changeset
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          script: npm run version-packages
+
   check:
+    needs: plan
+    if: needs.plan.outputs.new-tag
     uses: ./.github/workflows/check.yml
 
+  # npm only trusts a file named release.yml to stage this package
   stage:
     needs: check
     runs-on: ubuntu-latest
@@ -24,7 +72,17 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Check that the tag matches the version in package.json
-        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
       - run: npm ci
       - run: npm stage publish
+
+  tag:
+    needs: [plan, stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$NEW_TAG" -f "sha=$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_TAG: ${{ needs.plan.outputs.new-tag }}
