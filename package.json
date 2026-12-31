@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "vite demo",
     "build": "npm run build --workspaces --if-present",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:package",
+    "check": "npm run typecheck && npm run lint && npm run check:changesets && npm test && npm run build && npm run check:package",
+    "check:changesets": "node scripts/check-changesets.ts",
     "check:package": "npm run check:package --workspaces",
     "start:demo": "vite build demo && vite preview demo",
     "start:test-site": "npm run build && cd test-site && npm install --no-package-lock ../packages/ui-react && npm run build && npm start",

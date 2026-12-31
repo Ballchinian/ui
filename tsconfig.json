@@ -4,6 +4,7 @@
     "packages/*/*.config.ts",
     "demo",
     "e2e",
+    "scripts",
     "*.config.ts"
   ],
   "compilerOptions": {
