@@ -3,12 +3,21 @@
     display: grid;
     gap: var(--ui-space-1);
     min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
     font-size: var(--ui-text);
     line-height: var(--ui-line-height);
   }
 
   .ui-field-label {
     font-weight: 700;
+  }
+
+  /* A legend ignores the gap of its fieldset's grid unless it floats. */
+  legend.ui-field-label {
+    float: left;
+    padding: 0;
   }
 
   .ui-field-optional {
@@ -22,6 +31,10 @@
 
   .ui-field-error {
     color: var(--ui-color-error);
+  }
+
+  .ui-field-error:empty {
+    display: none;
   }
 
   .ui-field-control {
@@ -39,11 +52,11 @@
     text-align: start;
   }
 
-  .ui-field-control[data-disabled] {
+  .ui-field-control:disabled {
     opacity: 0.45;
   }
 
-  .ui-field[data-invalid] .ui-field-control {
+  .ui-field-control[aria-invalid="true"] {
     border-color: var(--ui-color-error);
   }
 }

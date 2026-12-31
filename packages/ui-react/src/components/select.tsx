@@ -24,7 +24,7 @@ export function Select(props: SelectProps) {
   const canBeEmpty = isOptional || !(value ?? defaultValue);
 
   return (
-    <div className="ui-field" data-invalid={error ? true : undefined}>
+    <div className="ui-field">
       <label className="ui-field-label" htmlFor={id}>
         <LabelText label={label} isOptional={isOptional} />
       </label>
@@ -60,7 +60,6 @@ export function Select(props: SelectProps) {
             </option>
           ))}
         </select>
-        <Arrow />
       </div>
       {error && (
         <span className="ui-field-error" id={errorId}>
@@ -94,17 +93,4 @@ function useSelectError(name?: string, isRequired?: boolean) {
     required: isRequired && !serverError,
   };
   return { error, validation, clearError: () => setBrowserError("") };
-}
-
-function Arrow() {
-  return (
-    <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
-      <path
-        d="M1 1l5 5 5-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-    </svg>
-  );
 }

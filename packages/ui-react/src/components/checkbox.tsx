@@ -24,9 +24,7 @@ export function Checkbox({ children, description, ...props }: CheckboxProps) {
   return (
     <CheckboxField {...props} {...validation} className="ui-field">
       <CheckboxButton className="ui-checkbox">
-        <span className="ui-checkbox-box">
-          <Tick />
-        </span>
+        <span className="ui-checkbox-box" />
         {children}
       </CheckboxButton>
       <FieldDescription>{description}</FieldDescription>
@@ -55,18 +53,5 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
         {children}
       </FieldLayout>
     </AriaCheckboxGroup>
-  );
-}
-
-function Tick() {
-  return (
-    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
-      <path
-        d="M2.5 7.5l3 3 6-7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-    </svg>
   );
 }

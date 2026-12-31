@@ -5,7 +5,8 @@
     color: var(--color-on-field);
   }
 
-  .ui-select > * {
+  .ui-select > *,
+  .ui-select::after {
     grid-area: 1 / 1;
   }
 
@@ -25,10 +26,17 @@
     cursor: default;
   }
 
-  .ui-select > svg {
+  .ui-select::after {
     justify-self: end;
-    margin-inline-end: var(--ui-space-2);
+    box-sizing: border-box;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-inline-end: calc(var(--ui-space-2) + 0.125rem);
+    border: solid;
+    border-width: 0 var(--ui-mark-width) var(--ui-mark-width) 0;
+    content: "";
     pointer-events: none;
+    transform: translateY(-25%) rotate(45deg);
   }
 
   .ui-select option {

@@ -49,12 +49,11 @@
     opacity: 0.75;
   }
 
-  .ui-button:active,
-  .ui-button[data-pressed] {
+  .ui-button:active {
     transform: scale(0.98);
   }
 
-  .ui-button[data-disabled] {
+  .ui-button:disabled {
     background: var(--ui-fill);
     opacity: 0.45;
     transform: none;

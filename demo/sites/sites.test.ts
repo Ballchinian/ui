@@ -46,7 +46,6 @@ const pairs = [
   { what: "field text", front: onField, back: field, least: 4.5 },
   { what: "placeholder", front: quietOnField, back: field, least: 4.5 },
   { what: "field border", front: quietOnField, back: field, least: 3 },
-  { what: "tick", front: "var(--color-action)", back: field, least: 3 },
 ];
 // Only on a page, because a light card is not meant to sit inside a dark one.
 const lightCardPairs = [

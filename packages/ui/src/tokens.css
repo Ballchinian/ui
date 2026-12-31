@@ -20,6 +20,7 @@
     --ui-radius-large: 28px;
     --ui-border-width: 1px;
     --ui-ring-width: 2px;
+    --ui-mark-width: 2px;
     --ui-forced-colors-outline: var(--ui-ring-width) solid transparent;
 
     --ui-quiet: 72%;

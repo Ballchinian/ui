@@ -8,7 +8,7 @@
     cursor: pointer;
   }
 
-  .ui-checkbox[data-disabled] {
+  .ui-checkbox:has(:disabled) {
     opacity: 0.45;
     cursor: not-allowed;
   }
@@ -21,18 +21,26 @@
     justify-content: center;
     width: 1.25rem;
     height: 1.25rem;
+    margin: 0;
     border: var(--ui-border-width) solid
       color-mix(in srgb, var(--color-on-field) var(--ui-quiet), transparent);
     border-radius: var(--ui-radius-small);
     background: var(--color-field);
-    color: var(--color-action);
+    color: var(--color-on-field);
+    appearance: none;
+    cursor: inherit;
   }
 
-  .ui-checkbox:not([data-selected]) svg {
-    visibility: hidden;
+  .ui-checkbox:has(:checked) .ui-checkbox-box::before {
+    width: 0.3125rem;
+    height: 0.625rem;
+    border: solid;
+    border-width: 0 var(--ui-mark-width) var(--ui-mark-width) 0;
+    content: "";
+    transform: translateY(-10%) rotate(45deg);
   }
 
-  .ui-checkbox[data-invalid] .ui-checkbox-box {
+  .ui-checkbox:has([aria-invalid="true"]) .ui-checkbox-box {
     border-color: var(--ui-color-error);
   }
 }

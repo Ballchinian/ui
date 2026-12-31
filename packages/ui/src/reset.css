@@ -20,4 +20,8 @@
   ) {
     all: revert;
   }
+
+  :where([class^="ui-"], [class*=" ui-"])[hidden]:not([hidden="until-found"]) {
+    display: none;
+  }
 }
