@@ -4,15 +4,9 @@ The buttons, text boxes, menus and forms my websites share. Every site has the s
 
 ![The same buttons, text boxes and menu three times: in teal on pale grey, in red and gold on cream, and in off-white on navy](docs/house-style.png)
 
-There are two packages. `@ethannewiss/ui` is the look on its own, as CSS. `@ethannewiss/ui-react` is the same look as ready-made React components.
+There are two packages. `@ethannewiss/ui` is for sites written in plain HTML. `@ethannewiss/ui-react` is the same look as ready-made React components.
 
-## Using it with React
-
-It needs React 19. React Aria Components is installed along with it. React Router 8 is only needed for `@ethannewiss/ui-react/react-router`.
-
-```
-npm install @ethannewiss/ui-react
-```
+## Setting the colours
 
 Set the site's eight colours in one file. `light-dark()` gives a light and a dark value, and `color-scheme` says which the page uses: `light`, `dark`, or `light dark` to follow the visitor's device.
 
@@ -36,9 +30,17 @@ Set the site's eight colours in one file. `light-dark()` gives a light and a dar
 }
 ```
 
-Load that file, then the library's styles, then use the components.
-
 Light means `#cbcbcb` or lighter, and dark means `#4b4b4b` or darker. Between those greys neither error red is readable, so avoid backgrounds there. For a coloured background, use a [contrast checker](https://webaim.org/resources/contrastchecker/): the reds are `#a3262b` on light and `#ffa39c` on dark, and each needs at least 4.5 to 1.
+
+## Using it with React
+
+It needs React 19. React Aria Components is installed along with it. React Router 8 is only needed for `@ethannewiss/ui-react/react-router`.
+
+```
+npm install @ethannewiss/ui-react
+```
+
+Load the site's colours, then the library's styles, then use the components.
 
 ```tsx
 import "./colours.css";
@@ -50,6 +52,10 @@ import { Button, Card, TextField } from "@ethannewiss/ui-react";
   <Button variant="secondary">Join</Button>
 </Card>;
 ```
+
+## Using it without React
+
+The parts are ordinary HTML with the library's class names, and one small script looks after forms. The [package's own page](packages/ui/README.md) shows how to write each part.
 
 ## Features
 
@@ -77,6 +83,7 @@ import { Button, Card, TextField } from "@ethannewiss/ui-react";
 - **React** and **TypeScript** for the components
 - **React Aria Components** for keyboard, touch and screen reader behaviour
 - **CSS** for the look, with no styling library
+- **Plain JavaScript** for forms on sites without React
 - **Vitest**, **Playwright** and **axe** for tests in a real browser, including accessibility checks
 - **tsdown** and **Changesets** to build the packages and number their versions
 
