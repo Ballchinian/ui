@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["@ethannewiss/*@*"]
 
 permissions:
   contents: read
@@ -24,7 +24,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Check that the tag matches the version in package.json
-        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - name: Find the package that the tag names
+        id: package
+        run: |
+          name="${GITHUB_REF_NAME%@*}"
+          version="${GITHUB_REF_NAME##*@}"
+          folder="packages/${name#@ethannewiss/}"
+          test "$version" = "$(node -p "require('./$folder/package.json').version")"
+          echo "folder=$folder" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm stage publish
+        working-directory: ${{ steps.package.outputs.folder }}
