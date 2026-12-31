@@ -4,12 +4,14 @@ The buttons, text boxes, menus and forms my websites share. Every site has the s
 
 ![The same buttons, text boxes and menu three times: in teal on pale grey, in red and gold on cream, and in off-white on navy](docs/house-style.png)
 
-## Using it
+There are two packages. `@ethannewiss/ui` is the look on its own, as CSS. `@ethannewiss/ui-react` is the same look as ready-made React components.
 
-It needs React 19. React Aria Components is installed along with it. React Router 8 is only needed for `@ethannewiss/ui/react-router`.
+## Using it with React
+
+It needs React 19. React Aria Components is installed along with it. React Router 8 is only needed for `@ethannewiss/ui-react/react-router`.
 
 ```
-npm install @ethannewiss/ui
+npm install @ethannewiss/ui-react
 ```
 
 Set the site's eight colours in one file. `light-dark()` gives a light and a dark value, and `color-scheme` says which the page uses: `light`, `dark`, or `light dark` to follow the visitor's device.
@@ -40,8 +42,8 @@ Light means `#cbcbcb` or lighter, and dark means `#4b4b4b` or darker. Between th
 
 ```tsx
 import "./colours.css";
-import "@ethannewiss/ui/styles.css";
-import { Button, Card, TextField } from "@ethannewiss/ui";
+import "@ethannewiss/ui-react/styles.css";
+import { Button, Card, TextField } from "@ethannewiss/ui-react";
 
 <Card variant="dark">
   <TextField label="Name" description="A nickname is fine." />
@@ -76,7 +78,7 @@ import { Button, Card, TextField } from "@ethannewiss/ui";
 - **React Aria Components** for keyboard, touch and screen reader behaviour
 - **CSS** for the look, with no styling library
 - **Vitest**, **Playwright** and **axe** for tests in a real browser, including accessibility checks
-- **tsdown** and **Changesets** to build the package and number its versions
+- **tsdown** and **Changesets** to build the packages and number their versions
 
 ## What I learnt
 
