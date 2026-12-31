@@ -3,5 +3,12 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      input: ["index.html", "plain/index.html"].map(
+        (page) => `${import.meta.dirname}/${page}`,
+      ),
+    },
+  },
   resolve: { tsconfigPaths: true },
 });

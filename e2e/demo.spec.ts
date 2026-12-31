@@ -24,6 +24,9 @@ async function showEveryError(page: Page) {
 }
 
 async function findProblems(page: Page) {
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map(({ finished }) => finished)),
+  );
   const { violations, incomplete } = await new AxeBuilder({ page })
     .withTags(standards)
     .analyze();
@@ -62,6 +65,20 @@ for (const { site, colorScheme } of looks) {
     await page.emulateMedia({ colorScheme });
     await page.goto(`${demoUrl}/?site=${site}`);
     await showEveryError(page);
+    expect(await findProblems(page)).toEqual([]);
+    expect(await pageWidth(page)).toBeLessThanOrEqual(narrowestPhone.width);
+  });
+}
+
+for (const { site, colorScheme } of looks) {
+  test(`plain HTML meets WCAG 2.2 AA in ${site} on a ${colorScheme} phone`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(narrowestPhone);
+    await page.emulateMedia({ colorScheme });
+    await page.goto(`${demoUrl}/plain/?site=${site}`);
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(page.getByLabel("Email")).toBeFocused();
     expect(await findProblems(page)).toEqual([]);
     expect(await pageWidth(page)).toBeLessThanOrEqual(narrowestPhone.width);
   });

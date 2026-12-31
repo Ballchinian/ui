@@ -1,13 +1,5 @@
 import { type ChangeEvent, useState } from "react";
-import memory from "./sites/memory.css?inline";
-import portfolio from "./sites/portfolio.css?inline";
-import secretSanta from "./sites/secret-santa.css?inline";
-
-const sites = new Map([
-  ["memory", memory],
-  ["secret-santa", secretSanta],
-  ["portfolio", portfolio],
-]);
+import { siteInAddress, sites } from "./sites/sites";
 
 export function SiteSwitch() {
   const [site, setSite] = useState(siteInAddress);
@@ -28,9 +20,4 @@ export function SiteSwitch() {
       <style>{sites.get(site)}</style>
     </label>
   );
-}
-
-function siteInAddress() {
-  const site = new URLSearchParams(location.search).get("site");
-  return site && sites.has(site) ? site : "memory";
 }

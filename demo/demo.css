@@ -25,6 +25,10 @@
     margin: 0;
   }
 
+  .demo-sites a {
+    color: inherit;
+  }
+
   .demo-examples {
     display: grid;
     gap: var(--ui-space-3);
