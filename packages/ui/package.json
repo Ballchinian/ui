@@ -1,7 +1,7 @@
 {
   "name": "@ethannewiss/ui",
   "version": "0.3.1",
-  "description": "The house style shared by my websites, as plain CSS",
+  "description": "The house style shared by my websites, for plain HTML",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,18 +10,25 @@
   },
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/forms.js"
   ],
   "files": [
-    "src"
+    "dist"
   ],
   "exports": {
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./forms.js": "./dist/forms.js"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
+    "build": "tsdown",
+    "prepack": "npm run build",
     "check:package": "publint --strict"
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.13"
   }
 }

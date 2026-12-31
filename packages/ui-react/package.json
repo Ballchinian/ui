@@ -30,7 +30,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "npm --prefix ../ui run build && tsdown",
     "prepack": "npm run build",
     "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css"
   },
