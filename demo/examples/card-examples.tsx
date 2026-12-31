@@ -8,7 +8,7 @@ import {
   QuietText,
   Select,
   TextField,
-} from "@ethannewiss/ui";
+} from "@ethannewiss/ui-react";
 
 const budgets = [
   { id: "10", label: "Up to £10" },

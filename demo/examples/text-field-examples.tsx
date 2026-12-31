@@ -1,4 +1,4 @@
-import { Button, Form, TextField } from "@ethannewiss/ui";
+import { Button, Form, TextField } from "@ethannewiss/ui-react";
 import { useState } from "react";
 
 const errors = { fields: { taken: ["That name is taken."] } };

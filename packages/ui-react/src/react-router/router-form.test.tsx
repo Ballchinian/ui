@@ -3,8 +3,8 @@ import {
   Select,
   SubmitButton,
   TextField,
-} from "@ethannewiss/ui";
-import { RouterForm } from "@ethannewiss/ui/react-router";
+} from "@ethannewiss/ui-react";
+import { RouterForm } from "@ethannewiss/ui-react/react-router";
 import { createContext, useContext } from "react";
 import {
   type ActionFunction,

@@ -1,5 +1,11 @@
 {
-  "include": ["src", "demo", "e2e", "*.config.ts"],
+  "include": [
+    "packages/*/src",
+    "packages/*/*.config.ts",
+    "demo",
+    "e2e",
+    "*.config.ts"
+  ],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "types": ["node", "vite/client"],
@@ -8,9 +14,11 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "paths": {
-      "@ethannewiss/ui": ["./src/index.ts"],
-      "@ethannewiss/ui/react-router": ["./src/react-router/index.ts"],
-      "@ethannewiss/ui/styles.css": ["./src/styles.css"]
+      "@ethannewiss/ui-react": ["./packages/ui-react/src/index.ts"],
+      "@ethannewiss/ui-react/react-router": [
+        "./packages/ui-react/src/react-router/index.ts"
+      ],
+      "@ethannewiss/ui-react/styles.css": ["./packages/ui/src/styles.css"]
     },
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,

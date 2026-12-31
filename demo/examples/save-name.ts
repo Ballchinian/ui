@@ -1,4 +1,4 @@
-import type { FormErrors } from "@ethannewiss/ui";
+import type { FormErrors } from "@ethannewiss/ui-react";
 
 const serverDelay = 1000;
 

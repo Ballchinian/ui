@@ -1,4 +1,4 @@
-import { Button, Checkbox, CheckboxGroup, Form } from "@ethannewiss/ui";
+import { Button, Checkbox, CheckboxGroup, Form } from "@ethannewiss/ui-react";
 import { useState } from "react";
 
 const errors = {

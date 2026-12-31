@@ -1,6 +1,6 @@
-import { Button } from "@ethannewiss/ui";
-import { ButtonLink } from "@ethannewiss/ui/react-router";
-import "@ethannewiss/ui/styles.css";
+import { Button } from "@ethannewiss/ui-react";
+import { ButtonLink } from "@ethannewiss/ui-react/react-router";
+import "@ethannewiss/ui-react/styles.css";
 import { MemoryRouter } from "react-router";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";

@@ -1,5 +1,5 @@
 import "./site.css";
-import "@ethannewiss/ui/styles.css";
+import "@ethannewiss/ui-react/styles.css";
 import { Links, Outlet, Scripts } from "react-router";
 
 const clashingStyles = `@layer base {

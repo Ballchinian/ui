@@ -1,6 +1,6 @@
-import { Form, SubmitButton, TextField } from "@ethannewiss/ui";
-import "@ethannewiss/ui/styles.css";
-import "../../demo/sites/memory.css";
+import { Form, SubmitButton, TextField } from "@ethannewiss/ui-react";
+import "@ethannewiss/ui-react/styles.css";
+import "../../../../demo/sites/memory.css";
 import { cloneElement } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";

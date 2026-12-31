@@ -1,4 +1,4 @@
-import { Form, Select, SubmitButton } from "@ethannewiss/ui";
+import { Form, Select, SubmitButton } from "@ethannewiss/ui-react";
 import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";

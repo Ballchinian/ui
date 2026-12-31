@@ -4,7 +4,7 @@ import {
   Select,
   SubmitButton,
   TextField,
-} from "@ethannewiss/ui";
+} from "@ethannewiss/ui-react";
 import type { FormEvent } from "react";
 import { type Locator, page } from "vitest/browser";
 

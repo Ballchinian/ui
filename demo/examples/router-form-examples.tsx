@@ -1,5 +1,9 @@
-import { type FormErrors, SubmitButton, TextField } from "@ethannewiss/ui";
-import { RouterForm } from "@ethannewiss/ui/react-router";
+import {
+  type FormErrors,
+  SubmitButton,
+  TextField,
+} from "@ethannewiss/ui-react";
+import { RouterForm } from "@ethannewiss/ui-react/react-router";
 import { useActionData } from "react-router";
 
 export function RouterFormExamples() {

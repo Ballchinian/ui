@@ -1,0 +1,27 @@
+{
+  "name": "@ethannewiss/ui",
+  "version": "0.3.1",
+  "description": "The house style shared by my websites, as plain CSS",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ballchinian/ui.git",
+    "directory": "packages/ui"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "check:package": "publint --strict"
+  }
+}

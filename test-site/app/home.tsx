@@ -8,8 +8,8 @@ import {
   QuietText,
   Select,
   TextField,
-} from "@ethannewiss/ui";
-import { ButtonLink, RouterForm } from "@ethannewiss/ui/react-router";
+} from "@ethannewiss/ui-react";
+import { ButtonLink, RouterForm } from "@ethannewiss/ui-react/react-router";
 
 const sizes = [{ id: "s", label: "Small" }];
 

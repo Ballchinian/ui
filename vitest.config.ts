@@ -9,7 +9,7 @@ export default defineConfig({
     include: ["react-aria-components", "react-router", "react/jsx-dev-runtime"],
   },
   test: {
-    include: ["src/**/*.test.tsx", "demo/**/*.test.ts"],
+    include: ["packages/ui-react/src/**/*.test.tsx", "demo/**/*.test.ts"],
     expect: { poll: { timeout: 2000 } },
     browser: {
       enabled: true,

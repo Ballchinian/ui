@@ -1,6 +1,6 @@
-import { Button, Form, SubmitButton } from "@ethannewiss/ui";
-import "@ethannewiss/ui/styles.css";
-import "../../demo/sites/memory.css";
+import { Button, Form, SubmitButton } from "@ethannewiss/ui-react";
+import "@ethannewiss/ui-react/styles.css";
+import "../../../../demo/sites/memory.css";
 import { expect, test, vi } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";

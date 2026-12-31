@@ -1,4 +1,4 @@
-import "@ethannewiss/ui/styles.css";
+import "@ethannewiss/ui-react/styles.css";
 import { expect, test } from "vitest";
 
 const files = import.meta.glob<string>("./*.css", {

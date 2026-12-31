@@ -32,7 +32,7 @@ export default {
   },
   overrides: [
     {
-      files: ["src/tokens.css", "demo/sites/*.css"],
+      files: ["packages/ui/src/tokens.css", "demo/sites/*.css"],
       rules: {
         "scale-unlimited/declaration-strict-value": null,
         "custom-property-empty-line-before": null,

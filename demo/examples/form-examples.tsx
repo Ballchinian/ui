@@ -4,7 +4,7 @@ import {
   type FormErrors,
   SubmitButton,
   TextField,
-} from "@ethannewiss/ui";
+} from "@ethannewiss/ui-react";
 import { type FormEvent, useState } from "react";
 import { saveName } from "./save-name";
 
