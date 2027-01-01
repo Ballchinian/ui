@@ -1,43 +1,8 @@
 # @ethannewiss/ui
 
-## 0.4.0
+## 1.0.0
 
-### Minor Changes
+### Major Changes
 
-- 052511e: This package is now the house style for plain HTML. It has one file of styles, and a small script that shows errors beside their fields and stops a form from being sent twice. The React components have moved to `@ethannewiss/ui-react`.
-
-## 0.3.1
-
-### Patch Changes
-
-- 12b62b9: A button that was clicked while disabled works on the first click once it is enabled.
-
-## 0.3.0
-
-### Minor Changes
-
-- dc5da2d: Select opens the browser's own list, which makes a site that uses it about 42 KB smaller. It no longer takes React Aria's other options, such as `disabledKeys`.
-- 247c99d: TextField can show a short example inside the empty box, with `placeholder`.
-
-### Patch Changes
-
-- 5d0f958: One click on a form's button is enough, even when an error message appears or goes and moves the button.
-
-## 0.2.0
-
-### Minor Changes
-
-- 17eb0c1: New components: Card, Checkbox, CheckboxGroup, QuietText and ButtonRow.
-- f8300af: TextField and Select can be marked as optional, and an icon in a button has space beside it.
-
-## 0.1.1
-
-### Patch Changes
-
-- febef78: Labels, hints and field errors are 16px instead of 14px, the same size as the text in the field.
-
-## 0.1.0
-
-### Minor Changes
-
-- The first version: Button, TextField, Select, Form, SubmitButton and FormError in one house style. RouterForm and ButtonLink add React Router support. Each site sets eight colours.
+- This package is now the house style for plain HTML. It has one file of styles, and a small script that shows errors beside their fields and stops a form from being sent twice.
+- The React components have moved to [`@ethannewiss/ui-react`](https://www.npmjs.com/package/@ethannewiss/ui-react). Versions before 1.0.0 of this package held them, and its changelog has their history.
