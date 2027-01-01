@@ -24,6 +24,20 @@ export const partExamples: Example[] = [
     react: <Button variant="danger">Delete</Button>,
     html: '<button class="ui-button" data-variant="danger">Delete</button>',
   },
+  ...(["outline", "link"] as const).map((variant) => ({
+    part: `${variant} button`,
+    react: <Button variant={variant}>Edit</Button>,
+    html: `<button class="ui-button" data-variant="${variant}">Edit</button>`,
+  })),
+  {
+    part: "extra small button",
+    react: (
+      <Button size="extra-small" variant="outline">
+        Invite them
+      </Button>
+    ),
+    html: '<button class="ui-button" data-size="extra-small" data-variant="outline">Invite them</button>',
+  },
   ...(["primary", "quiet"] as const).map((variant) => ({
     part: `small ${variant} button`,
     react: (
@@ -68,6 +82,27 @@ export const partExamples: Example[] = [
         <label class="ui-choice"><input type="radio" name="answer" checked> Coming</label>
         <label class="ui-choice"><input type="radio" name="answer"> Maybe</label>
         <label class="ui-choice"><input type="radio" name="answer" disabled> Away</label>
+      </div>
+    </fieldset>`,
+  },
+  {
+    part: "outlined choices",
+    react: (
+      <ChoiceGroup
+        defaultValue={["fri"]}
+        label="Days"
+        selectionMode="multiple"
+        variant="outline"
+      >
+        <Choice value="fri">Friday</Choice>
+        <Choice value="sat">Saturday</Choice>
+      </ChoiceGroup>
+    ),
+    html: `<fieldset class="ui-field">
+      <legend class="ui-field-label">Days</legend>
+      <div class="ui-choices" data-variant="outline">
+        <label class="ui-choice"><input type="checkbox" checked> Friday</label>
+        <label class="ui-choice"><input type="checkbox"> Saturday</label>
       </div>
     </fieldset>`,
   },

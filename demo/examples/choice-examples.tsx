@@ -20,6 +20,7 @@ export function ChoiceExamples() {
         label="Pick several"
         name="evenings"
         selectionMode="multiple"
+        variant="outline"
       >
         <Choice value="thu">Thursday</Choice>
         <Choice value="fri">Friday evening</Choice>

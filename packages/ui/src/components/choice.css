@@ -45,6 +45,21 @@
     font-weight: 600;
   }
 
+  :where(.ui-choices[data-variant="outline"]) > .ui-choice:has(:checked) {
+    gap: var(--ui-space-half);
+    padding-inline: var(--ui-space-1);
+    border-color: var(--color-action);
+    background: color-mix(in srgb, var(--color-action) 16%, transparent);
+    color: inherit;
+  }
+
+  /* WCAG 1.4.1: the outline and tint alone would show a picked answer by colour. */
+  :where(.ui-choices[data-variant="outline"])
+    > .ui-choice:has(:checked)::before {
+    content: "\2713" / "";
+    font-size: var(--ui-text-small);
+  }
+
   .ui-choice:has(:disabled) {
     opacity: 0.45;
     cursor: not-allowed;

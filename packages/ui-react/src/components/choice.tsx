@@ -17,7 +17,11 @@ type ManyChoices = Omit<AriaCheckboxGroupProps, "className" | "children"> & {
   selectionMode: "multiple";
 };
 export type ChoiceGroupProps = (OneChoice | ManyChoices) &
-  FieldText & { children: ReactNode };
+  FieldText & {
+    /** `outline` marks a picked answer with a tick and an outline, not a solid fill. */
+    variant?: "outline" | undefined;
+    children: ReactNode;
+  };
 
 export type ChoiceProps = {
   value: string;
@@ -28,7 +32,8 @@ export type ChoiceProps = {
 const AllowsManyContext = createContext(false);
 
 export function ChoiceGroup(props: ChoiceGroupProps) {
-  const { label, description, isOptional, children, ...groupProps } = props;
+  const { label, description, isOptional, variant, children, ...groupProps } =
+    props;
   const { errors, validation } = useServerErrors(props.name);
   const allowsMany = groupProps.selectionMode === "multiple";
   const layout = (
@@ -39,7 +44,9 @@ export function ChoiceGroup(props: ChoiceGroupProps) {
       {...(isOptional && { isOptional })}
     >
       <AllowsManyContext value={allowsMany}>
-        <div className="ui-choices">{children}</div>
+        <div className="ui-choices" data-variant={variant}>
+          {children}
+        </div>
       </AllowsManyContext>
     </FieldLayout>
   );

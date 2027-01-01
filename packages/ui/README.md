@@ -49,7 +49,7 @@ The [example page](https://github.com/Ballchinian/ui/blob/main/demo/plain/index.
 </form>
 ```
 
-- A button is the main one unless it has `data-variant="secondary"`, `data-variant="quiet"` or, for deleting and cancelling, `data-variant="danger"`. `data-size="small"` makes it as tall as a text box. `data-full-width` makes it fill the width. The same class makes a link look like a button.
+- A button is the main one unless it has a `data-variant`: `secondary`, `quiet`, `outline`, `link` for underlined text, or `danger` for deleting and cancelling. `data-size="small"` makes it as tall as a text box, and `data-size="extra-small"` is shorter still. `data-full-width` makes it fill the width. The same class makes a link look like a button.
 - A card is `ui-card`, and `ui-card ui-dark` is a dark one. Text can be `ui-quiet-text`, and buttons sit side by side in `ui-button-row`.
 - A group of checkboxes is a `<fieldset class="ui-field">` with a `<legend class="ui-field-label">`.
 - Messages, folds, badges and labels in capitals are `ui-message`, `ui-fold`, `ui-badge` and `ui-caps-label`. A message is green or red with `data-tone="good"` or `data-tone="error"`, and then starts with a heading in `<strong>`, because colour alone doesn't reach everyone.
@@ -66,6 +66,8 @@ Choices are radios to pick one, or checkboxes to pick several:
   </div>
 </fieldset>
 ```
+
+With `data-variant="outline"` on `ui-choices`, a picked answer has an outline and a tick, not a solid fill.
 
 A pop-up is a `<dialog class="ui-dialog">`. `commandfor` names the one to open, and `command` can be `show-modal` or `close`. Browsers from the end of 2025 do this by themselves, and `forms.js` does it in older ones.
 

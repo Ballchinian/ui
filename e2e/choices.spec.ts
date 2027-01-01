@@ -63,6 +63,20 @@ for (const { label, value } of [
   });
 }
 
+test("the tick on a picked outlined choice is not read out", async ({
+  page,
+}) => {
+  await openPlainPage(
+    page,
+    `<div class="ui-choices" data-variant="outline">${option("yes", "Coming")}</div>`,
+  );
+  await page.getByText("Coming").click();
+
+  const choice = page.getByRole("radio");
+  await expect(choice).toBeChecked();
+  await expect(choice).toHaveAccessibleName("Coming");
+});
+
 test("a pop-up is out of sight until opened, and again once closed", async ({
   page,
 }) => {
