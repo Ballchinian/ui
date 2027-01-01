@@ -1,0 +1,11 @@
+@layer ui {
+  .ui-caps-label {
+    margin: 0;
+    color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
+    font-size: var(--ui-text-small);
+    font-weight: 700;
+    line-height: var(--ui-line-height);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

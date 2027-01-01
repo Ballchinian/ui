@@ -1,6 +1,11 @@
 @layer ui {
   /* React Aria moves focus by script, which :focus-visible takes for a keyboard, so it reports its own state. */
   .ui-button:focus-visible,
+  .ui-choice:has(> :focus-visible),
+  .ui-choice[data-focus-visible],
+  .ui-fold-summary:focus-visible,
+  .ui-new-tab-link:focus-visible,
+  .ui-skip-link:focus-visible,
   .ui-checkbox-box:focus-visible,
   .ui-checkbox[data-focus-visible] .ui-checkbox-box,
   .ui-field-control:focus-visible {

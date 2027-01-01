@@ -1,0 +1,42 @@
+@layer ui {
+  .ui-fold {
+    font-size: var(--ui-text);
+    line-height: var(--ui-line-height);
+  }
+
+  .ui-fold-summary {
+    display: flex;
+    gap: var(--ui-space-1);
+    align-items: center;
+    min-height: var(--ui-control-height);
+    border-radius: var(--ui-radius-small);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .ui-fold-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ui-fold-summary::before {
+    flex: none;
+    box-sizing: border-box;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-inline: var(--ui-space-half);
+    border: solid;
+    border-width: 0 var(--ui-mark-width) var(--ui-mark-width) 0;
+    content: "";
+    transform: rotate(-45deg);
+  }
+
+  .ui-fold[open] > .ui-fold-summary::before {
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  .ui-fold-content {
+    padding-block: var(--ui-space-half) var(--ui-space-1);
+    padding-inline-start: calc(0.5625rem + var(--ui-space-2));
+  }
+}

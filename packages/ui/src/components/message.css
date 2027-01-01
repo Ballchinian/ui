@@ -1,0 +1,27 @@
+@layer ui {
+  .ui-message {
+    display: grid;
+    gap: var(--ui-space-half);
+    box-sizing: border-box;
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border: var(--ui-border-width) solid transparent;
+    border-radius: var(--ui-radius);
+    background: var(--color-secondary);
+    color: var(--color-on-secondary);
+    font-size: var(--ui-text);
+    line-height: var(--ui-line-height);
+  }
+
+  .ui-message[data-tone] {
+    border-color: currentcolor;
+    background: color-mix(in srgb, currentcolor var(--ui-tint), transparent);
+  }
+
+  .ui-message[data-tone="good"] {
+    color: var(--ui-color-good);
+  }
+
+  .ui-message[data-tone="error"] {
+    color: var(--ui-color-error);
+  }
+}

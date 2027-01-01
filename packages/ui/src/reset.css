@@ -1,22 +1,37 @@
 @layer ui {
   /* Drops a site's own styles for elements such as p, label and button. */
   :where(
+    .ui-badge,
     .ui-button,
     .ui-button-row,
+    .ui-caps-label,
     .ui-card,
     .ui-checkbox,
     .ui-checkbox-box,
+    .ui-choice,
+    .ui-choice > input,
+    .ui-choices,
+    .ui-dialog,
+    .ui-dialog-title,
     .ui-field,
     .ui-field-label,
     .ui-field-description,
     .ui-field-optional,
     .ui-field-error,
     .ui-field-control,
+    .ui-fold,
+    .ui-fold-content,
+    .ui-fold-summary,
     .ui-form,
     .ui-form-error,
+    .ui-hidden-text,
+    .ui-message,
+    .ui-new-tab-link,
+    .ui-new-tab-mark,
     .ui-quiet-text,
     .ui-select,
-    .ui-select option
+    .ui-select option,
+    .ui-skip-link
   ) {
     all: revert;
   }

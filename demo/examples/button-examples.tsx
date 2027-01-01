@@ -7,6 +7,8 @@ export function ButtonExamples() {
       <Button>Primary</Button>
       <Button variant="secondary">Secondary</Button>
       <Button variant="quiet">Quiet</Button>
+      <Button variant="danger">Danger</Button>
+      <Button size="small">Small</Button>
       <Button fullWidth>Full width</Button>
       <Button isDisabled>Disabled</Button>
       <ButtonLink to="/">Primary link</ButtonLink>

@@ -5,6 +5,7 @@ import {
   type CardProps,
   Checkbox,
   FormError,
+  Message,
   QuietText,
   Select,
   TextField,
@@ -23,10 +24,19 @@ export function CardExample({ variant }: Pick<CardProps, "variant">) {
       <Select isOptional label="Budget" options={budgets} />
       <Checkbox>Remind everyone</Checkbox>
       <FormError>We couldn't save this.</FormError>
+      <Message heading="You're coming" tone="good">
+        We'll remind you the day before.
+      </Message>
+      <Message heading="That date has passed" tone="error">
+        Pick a later one.
+      </Message>
       <ButtonRow>
         <Button>Create</Button>
         <Button variant="secondary">Join</Button>
         <Button variant="quiet">Cancel</Button>
+        <Button size="small" variant="danger">
+          Delete
+        </Button>
       </ButtonRow>
     </Card>
   );

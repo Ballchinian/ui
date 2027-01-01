@@ -3,15 +3,25 @@ import { testSiteUrl } from "./support/sites.ts";
 
 const heading = "The package loaded";
 const components = [
+  "Badge",
   "Button",
   "ButtonLink",
   "ButtonRow",
+  "CapsLabel",
   "Card",
   "Checkbox",
   "CheckboxGroup",
+  "Choice",
+  "ChoiceGroup",
+  "Dialog",
+  "Fold",
   "FormError",
+  "HiddenText",
+  "Message",
+  "NewTabLink",
   "QuietText",
   "Select",
+  "SkipLink",
   "TextField",
 ];
 

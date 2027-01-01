@@ -11,14 +11,15 @@ import {
   SubmitButton,
   TextField,
 } from "@ethannewiss/ui-react";
-import type { ReactElement } from "react";
+import { type Example, partExamples } from "./plain-html-part-examples";
 
 const sizes = [
   { id: "s", label: "Small" },
   { id: "m", label: "Medium" },
 ];
 
-export const examples: { part: string; react: ReactElement; html: string }[] = [
+export const examples: Example[] = [
+  ...partExamples,
   {
     part: "main button",
     react: <Button>Save</Button>,

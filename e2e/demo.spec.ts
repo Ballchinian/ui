@@ -3,6 +3,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { demoUrl } from "./support/sites.ts";
 
 const standards = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const tallEnoughForEverything = { width: 800, height: 7000 };
 const narrowestPhone = { width: 320, height: 640 };
 // The sites with one look get the opposite device, which they must ignore.
 const looks = [
@@ -53,6 +54,12 @@ async function pictureAround(control: Locator) {
   });
 }
 
+async function findProblemsInPopUp(page: Page) {
+  await page.getByRole("button", { name: "Cancel film night" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  return findProblems(page);
+}
+
 function pageWidth(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth);
 }
@@ -67,6 +74,7 @@ for (const { site, colorScheme } of looks) {
     await showEveryError(page);
     expect(await findProblems(page)).toEqual([]);
     expect(await pageWidth(page)).toBeLessThanOrEqual(narrowestPhone.width);
+    expect(await findProblemsInPopUp(page)).toEqual([]);
   });
 }
 
@@ -81,6 +89,7 @@ for (const { site, colorScheme } of looks) {
     await expect(page.getByLabel("Email")).toBeFocused();
     expect(await findProblems(page)).toEqual([]);
     expect(await pageWidth(page)).toBeLessThanOrEqual(narrowestPhone.width);
+    expect(await findProblemsInPopUp(page)).toEqual([]);
   });
 }
 
@@ -97,24 +106,26 @@ test("a dark card on a light page uses the site's dark colours", async ({
 });
 
 for (const forcedColors of ["none", "active"] as const) {
-  test(`a ticked box looks ticked with forced colors ${forcedColors}`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 800, height: 5000 });
-    await page.emulateMedia({ forcedColors });
-    await page.goto(demoUrl);
-    const label = page.getByText("Send me reminders");
-    await label.hover();
-    const empty = await pictureAround(label);
-    await label.click();
-    await expect(page.getByLabel("Send me reminders")).toBeChecked();
-    expect((await pictureAround(label)).equals(empty)).toBe(false);
-  });
+  for (const name of ["Send me reminders", "Maybe"]) {
+    test(`"${name}" looks picked with forced colors ${forcedColors}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(tallEnoughForEverything);
+      await page.emulateMedia({ forcedColors });
+      await page.goto(demoUrl);
+      const label = page.getByText(name);
+      await label.hover();
+      const empty = await pictureAround(label);
+      await label.click();
+      await expect(page.getByLabel(name)).toBeChecked();
+      expect((await pictureAround(label)).equals(empty)).toBe(false);
+    });
+  }
 
   test(`keyboard focus is visible with forced colors ${forcedColors}`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 800, height: 5000 });
+    await page.setViewportSize(tallEnoughForEverything);
     await page.emulateMedia({ forcedColors });
     await page.goto(demoUrl);
     const card = page.getByRole("region", { name: "Dark Card" });
@@ -124,6 +135,8 @@ for (const forcedColors of ["none", "active"] as const) {
       card.getByRole("textbox"),
       card.getByRole("combobox"),
       card.getByRole("checkbox"),
+      page.getByRole("link", { name: "The project page" }),
+      page.getByText("How voting works"),
     ];
 
     for (const control of controls) {

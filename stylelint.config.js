@@ -25,6 +25,7 @@ export default {
       {
         ignoreValues: [
           "/^(0|auto|none|solid|inherit|transparent|currentcolor)$/i",
+          "/^(Highlight|HighlightText|LinkText)$/i",
         ],
         disableFix: true,
       },

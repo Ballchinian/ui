@@ -30,7 +30,7 @@ Set the site's eight colours in one file. `light-dark()` gives a light and a dar
 }
 ```
 
-Light means `#cbcbcb` or lighter, and dark means `#4b4b4b` or darker. Between those greys neither error red is readable, so avoid backgrounds there. For a coloured background, use a [contrast checker](https://webaim.org/resources/contrastchecker/): the reds are `#a3262b` on light and `#ffa39c` on dark, and each needs at least 4.5 to 1.
+Light means `#cbcbcb` or lighter, and dark means `#4b4b4b` or darker. Between those greys neither error red is readable, so avoid backgrounds there. For a coloured background, use a [contrast checker](https://webaim.org/resources/contrastchecker/): the reds are `#a3262b` on light and `#ffa39c` on dark, the greens are `#16583a` and `#8fd6a8`, and each needs at least 4.5 to 1.
 
 ## Using it with React
 
@@ -59,12 +59,19 @@ The parts are ordinary HTML with the library's class names, and one small script
 
 ## Features
 
-- **Buttons** come in three strengths: a main one, a second one, and a quiet one that is only text. Any of them can fill the width of the page. A link can look like a button too.
+- **Buttons** come in three strengths: a main one, a second one, and a quiet one that is only text. A red outline marks one that deletes or cancels something, and a small size fits beside text. Any of them can fill the width of the page. A link can look like a button too.
 - **Text boxes** have a label, an optional hint and a place for an error. A short example can sit inside the empty box. They can hold one line or several.
 - **Checkboxes** work alone, such as for agreeing to terms, or in a group to pick several things.
+- **Choices** are rounded buttons for picking one answer or several, such as the days someone is free.
 - **Menus** let people pick one option from a list. They open the browser's own list, so a phone shows the picker its owner is used to.
 - **Forms** show what went wrong beside the box it belongs to, and move people to the first problem. While a form is sending, a second press does nothing.
 - **Cards** group things together on a light or a dark background. On a dark one, everything inside switches to colours that are readable on dark.
+- **Messages** tell people something, in the site's colours, in green when it went well or in red when it didn't.
+- **Pop-up windows** ask for one decision. Escape closes them, and the keyboard goes back to where it was.
+- **Folds** hide a longer explanation until someone opens it.
+- **Badges** and **labels in capitals** mark things in a word or two.
+- **Links to a new tab** have a small arrow, and say so to screen readers.
+- **Skip links** and **hidden text** help people who use a keyboard or a screen reader.
 - **Quiet text** is slightly faded, for anything less important.
 - **Button rows** keep buttons side by side, and wrap onto a new line on a phone.
 

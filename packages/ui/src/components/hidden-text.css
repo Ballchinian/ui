@@ -1,0 +1,12 @@
+@layer ui {
+  .ui-hidden-text,
+  .ui-skip-link:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

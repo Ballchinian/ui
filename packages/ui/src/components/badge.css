@@ -1,0 +1,26 @@
+@layer ui {
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--ui-badge-padding) var(--ui-badge-padding-inline);
+    border: var(--ui-border-width) solid transparent;
+    border-radius: var(--ui-radius-pill);
+    background: var(--color-secondary);
+    color: var(--color-on-secondary);
+    font-size: var(--ui-text-small);
+    font-weight: 600;
+    line-height: var(--ui-line-height);
+    white-space: nowrap;
+  }
+
+  .ui-badge[data-variant="primary"] {
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+
+  .ui-badge[data-variant="quiet"] {
+    border-color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
+    background: transparent;
+    color: inherit;
+  }
+}
