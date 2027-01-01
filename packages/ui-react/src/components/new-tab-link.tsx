@@ -15,6 +15,7 @@ export function NewTabLink({ children, ...props }: NewTabLinkProps) {
   );
 }
 
+/** The arrow and its hidden text, for a link of your own. `NewTabLink` already has it. */
 export function NewTabMark() {
   return (
     <span className="ui-new-tab-mark">

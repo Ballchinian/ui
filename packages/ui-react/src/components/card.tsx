@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
 export type CardProps = Omit<ComponentProps<"div">, "className"> & {
+  /** `dark` also gives everything inside its dark colours. Don't put a light card in a dark one. */
   variant?: "light" | "dark" | undefined;
 };
 

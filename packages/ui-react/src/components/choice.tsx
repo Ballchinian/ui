@@ -13,6 +13,7 @@ type OneChoice = Omit<AriaRadioGroupProps, "className" | "children"> & {
   selectionMode?: "single";
 };
 type ManyChoices = Omit<AriaCheckboxGroupProps, "className" | "children"> & {
+  /** Lets people pick several, so the value is a list. */
   selectionMode: "multiple";
 };
 export type ChoiceGroupProps = (OneChoice | ManyChoices) &

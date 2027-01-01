@@ -5,6 +5,7 @@ export type FieldErrors = Record<string, string[]>;
 export type FieldText = {
   label: string;
   description?: string;
+  /** Only adds "(optional)" to the label. Fields are optional unless `isRequired` is set. */
   isOptional?: boolean;
 };
 

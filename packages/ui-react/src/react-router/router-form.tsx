@@ -5,7 +5,9 @@ import { Form, type FormErrors } from "../components/form";
 export type RouterFormProps = {
   children: ReactNode;
   errors?: FormErrors | undefined;
+  /** The route to send to, if it isn't the one the form is on. */
   action?: string;
+  /** Runs just before sending, and can change the fields. */
   onSend?: (fields: FormData) => void;
 };
 
