@@ -1,8 +1,7 @@
 import type { ComponentProps } from "react";
-import type { ButtonVariant } from "./button";
 
 export type BadgeProps = Omit<ComponentProps<"span">, "className"> & {
-  variant?: Exclude<ButtonVariant, "danger">;
+  variant?: "primary" | "secondary" | "quiet";
 };
 
 export function Badge({ variant = "secondary", ...props }: BadgeProps) {

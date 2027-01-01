@@ -19,7 +19,7 @@
   }
 
   .ui-badge[data-variant="quiet"] {
-    border-color: color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
+    border-color: color-mix(in srgb, currentcolor var(--ui-faint), transparent);
     background: transparent;
     color: inherit;
   }

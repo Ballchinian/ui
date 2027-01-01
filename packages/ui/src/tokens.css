@@ -29,6 +29,7 @@
     --ui-forced-colors-outline: var(--ui-ring-width) solid transparent;
 
     --ui-quiet: 72%;
+    --ui-faint: 45%;
     --ui-hover: 90%;
     --ui-tint: 7%;
     --ui-color-backdrop: rgb(0 0 0 / 60%);

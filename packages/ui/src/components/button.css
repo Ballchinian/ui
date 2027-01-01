@@ -35,6 +35,13 @@
     color: inherit;
   }
 
+  .ui-button[data-variant="outline"] {
+    --ui-fill: transparent;
+
+    border-color: color-mix(in srgb, currentcolor var(--ui-faint), transparent);
+    color: inherit;
+  }
+
   .ui-button[data-variant="danger"] {
     --ui-fill: transparent;
 
@@ -52,6 +59,29 @@
     padding-inline: calc(var(--ui-space-2) - var(--ui-border-width));
   }
 
+  .ui-button[data-size="extra-small"] {
+    min-height: 1.875rem;
+    padding: 0 var(--ui-space-1);
+    border-radius: var(--ui-radius-medium);
+    font-size: var(--ui-text-small);
+  }
+
+  .ui-button[data-variant="link"],
+  .ui-button[data-variant="link"][data-size] {
+    --ui-fill: transparent;
+
+    /* WCAG 2.5.8: targets at least 24 by 24 css px. */
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-small);
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .ui-button[data-full-width] {
     justify-self: stretch;
     width: 100%;
@@ -66,6 +96,12 @@
     opacity: 0.75;
   }
 
+  .ui-button[data-variant="link"]:hover {
+    background: transparent;
+    text-decoration-thickness: 2px;
+  }
+
+  .ui-button[data-variant="outline"]:hover,
   .ui-button[data-variant="danger"]:hover {
     background: color-mix(in srgb, currentcolor var(--ui-tint), transparent);
   }
