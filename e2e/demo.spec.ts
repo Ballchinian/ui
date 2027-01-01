@@ -25,9 +25,8 @@ async function showEveryError(page: Page) {
 }
 
 async function findProblems(page: Page) {
-  await page.evaluate(() =>
-    Promise.all(document.getAnimations().map(({ finished }) => finished)),
-  );
+  const moving = () => page.evaluate(() => document.getAnimations().length);
+  await expect.poll(moving).toBe(0);
   const { violations, incomplete } = await new AxeBuilder({ page })
     .withTags(standards)
     .analyze();

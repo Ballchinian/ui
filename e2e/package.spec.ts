@@ -54,6 +54,7 @@ test("a site's own styles for buttons, links and text do not change the library'
   page,
 }) => {
   await page.goto(testSiteUrl);
+  await expect(page.getByRole("dialog")).toBeVisible();
   const parts = page.locator("[class^=ui-], .ui-select option");
   const readStyles = () =>
     parts.evaluateAll((elements) =>
