@@ -35,6 +35,23 @@
     color: inherit;
   }
 
+  .ui-button[data-variant="danger"] {
+    --ui-fill: transparent;
+
+    border-color: currentcolor;
+    color: var(--ui-color-error);
+  }
+
+  .ui-button[data-size="small"] {
+    min-height: var(--ui-control-height);
+    padding-block: var(--ui-space-half);
+    border-radius: var(--ui-radius-medium);
+  }
+
+  .ui-button[data-size="small"]:not([data-variant="quiet"]) {
+    padding-inline: calc(var(--ui-space-2) - var(--ui-border-width));
+  }
+
   .ui-button[data-full-width] {
     justify-self: stretch;
     width: 100%;
@@ -47,6 +64,10 @@
   .ui-button[data-variant="quiet"]:hover {
     background: transparent;
     opacity: 0.75;
+  }
+
+  .ui-button[data-variant="danger"]:hover {
+    background: color-mix(in srgb, currentcolor var(--ui-tint), transparent);
   }
 
   .ui-button:active {

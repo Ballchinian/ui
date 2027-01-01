@@ -49,9 +49,35 @@ The [example page](https://github.com/Ballchinian/ui/blob/main/demo/plain/index.
 </form>
 ```
 
-- A button is the main one unless it has `data-variant="secondary"` or `data-variant="quiet"`. `data-full-width` makes it fill the width. The same class makes a link look like a button.
+- A button is the main one unless it has `data-variant="secondary"`, `data-variant="quiet"` or, for deleting and cancelling, `data-variant="danger"`. `data-size="small"` makes it as tall as a text box. `data-full-width` makes it fill the width. The same class makes a link look like a button.
 - A card is `ui-card`, and `ui-card ui-dark` is a dark one. Text can be `ui-quiet-text`, and buttons sit side by side in `ui-button-row`.
 - A group of checkboxes is a `<fieldset class="ui-field">` with a `<legend class="ui-field-label">`.
+- Messages, folds, badges and labels in capitals are `ui-message`, `ui-fold`, `ui-badge` and `ui-caps-label`. A message is green or red with `data-tone="good"` or `data-tone="error"`, and then starts with a heading in `<strong>`, because colour alone doesn't reach everyone.
+- A skip link is `ui-skip-link`, and goes first on the page. Text only for screen readers is `ui-hidden-text`.
+
+Choices are radios to pick one, or checkboxes to pick several:
+
+```html
+<fieldset class="ui-field">
+  <legend class="ui-field-label">Answer</legend>
+  <div class="ui-choices">
+    <label class="ui-choice"><input type="radio" name="answer" value="yes" required> Coming</label>
+    <label class="ui-choice"><input type="radio" name="answer" value="no" required> Can't make it</label>
+  </div>
+</fieldset>
+```
+
+A pop-up needs no script. `commandfor` and `command` work in browsers from the end of 2025. For older ones, open it with `showModal()`.
+
+```html
+<button class="ui-button" type="button" commandfor="cancel" command="show-modal">Cancel film night</button>
+<dialog class="ui-dialog" id="cancel" aria-labelledby="cancel-title">
+  <h2 class="ui-dialog-title" id="cancel-title">Cancel film night?</h2>
+  <form class="ui-button-row" method="dialog">
+    <button class="ui-button">Keep it</button>
+  </form>
+</dialog>
+```
 
 ## What forms.js does
 

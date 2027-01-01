@@ -22,6 +22,7 @@ const colours = [
   "--color-text",
 ];
 const error = "var(--ui-color-error)";
+const good = "var(--ui-color-good)";
 const mixed = (colour: string, share: string, other: string) =>
   `color-mix(in srgb, ${colour} var(${share}), ${other})`;
 
@@ -43,6 +44,7 @@ const pairs = [
   { what: "text", front: text, back: background, least: 4.5 },
   { what: "quiet text", front: quietText, back: background, least: 4.5 },
   { what: "error", front: error, back: background, least: 4.5 },
+  { what: "good news", front: good, back: background, least: 4.5 },
   { what: "field text", front: onField, back: field, least: 4.5 },
   { what: "placeholder", front: quietOnField, back: field, least: 4.5 },
   { what: "field border", front: quietOnField, back: field, least: 3 },
@@ -56,6 +58,7 @@ const lightCardPairs = [
     least: 4.5,
   },
   { what: "error in a card", front: error, back: field, least: 4.5 },
+  { what: "good news in a card", front: good, back: field, least: 4.5 },
 ];
 
 const siteStyle = document.createElement("style");

@@ -28,6 +28,8 @@ export type FormProps = Omit<
   isPending?: boolean;
 };
 
+// A group of radios has one tab stop, which is the picked one if there is one.
+const tabStop = 'input:enabled:not([tabindex="-1"])';
 const PendingContext = createContext(false);
 
 export function Form(props: FormProps) {
@@ -88,7 +90,14 @@ function useFocusOnError(errors: FormErrors | undefined) {
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (!errors?.fields) return;
-    form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+    const wrong = form.current?.querySelector<HTMLElement>(
+      "[aria-invalid=true]",
+    );
+    const isGroup = wrong?.role === "radiogroup";
+    const control = isGroup
+      ? wrong?.querySelector<HTMLElement>(tabStop)
+      : wrong;
+    control?.focus();
   }, [errors]);
   return form;
 }

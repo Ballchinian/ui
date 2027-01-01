@@ -10,7 +10,8 @@ const corner = { x: 0, y: 0 };
 beforeAll(async () => {
   await page.viewport(400, 600);
   const still = document.createElement("style");
-  still.textContent = "* { transition: none !important; }";
+  still.textContent =
+    "* { transition: none !important; } body { min-height: 500px; }";
   document.head.append(still);
 });
 
@@ -45,13 +46,13 @@ async function takePictures(container: Element) {
   await userEvent.hover(document.documentElement, { position: corner });
   const atRest = await takePicture();
   const control = container.querySelector<HTMLElement>(
-    "button, input, select, textarea",
+    "button, input, select, textarea, summary, a",
   );
-  if (!control) throw new Error("The example has nothing to press");
+  if (!control) return { atRest, hovered: atRest, focused: atRest };
   await userEvent.hover(control.closest("label") ?? control, { force: true });
   const hovered = await takePicture();
   await userEvent.hover(document.documentElement, { position: corner });
-  await userEvent.keyboard("{Escape}");
+  await userEvent.keyboard("{F2}");
   control.focus({ focusVisible: true });
   return { atRest, hovered, focused: await takePicture() };
 }
@@ -64,6 +65,7 @@ test.each(examples)(
     await unmount();
     container.innerHTML = example.html;
     document.body.append(container);
+    container.querySelector("dialog")?.showModal();
     const inPlainHtml = await takePictures(container);
     container.remove();
 
@@ -99,6 +101,7 @@ test("every part disappears when it is marked as hidden", () => {
   const container = document.createElement("div");
   container.innerHTML = examples.map(({ html }) => html).join("");
   document.body.append(container);
+  container.querySelector("dialog")?.show();
   const parts = [...container.querySelectorAll<HTMLElement>("[class^=ui-]")];
   const stillVisible = parts.filter((part) => {
     part.hidden = true;

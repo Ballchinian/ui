@@ -8,8 +8,11 @@
 @layer ui {
   :root {
     --ui-text: 1rem;
+    --ui-text-small: 0.875rem;
+    --ui-text-large: 1.375rem;
     --ui-line-height: 1.5;
 
+    --ui-space-half: 0.25rem;
     --ui-space-1: 0.5rem;
     --ui-space-2: 1rem;
     --ui-space-3: 1.5rem;
@@ -17,7 +20,9 @@
 
     --ui-radius: 14px;
     --ui-radius-small: 5px;
+    --ui-radius-medium: 10px;
     --ui-radius-large: 28px;
+    --ui-radius-pill: 999px;
     --ui-border-width: 1px;
     --ui-ring-width: 2px;
     --ui-mark-width: 2px;
@@ -25,12 +30,19 @@
 
     --ui-quiet: 72%;
     --ui-hover: 90%;
+    --ui-tint: 7%;
+    --ui-color-backdrop: rgb(0 0 0 / 60%);
+    --ui-badge-padding: 0.1875rem;
+    --ui-badge-padding-inline: 0.75rem;
+    --ui-new-tab-space: 1.15em;
+    --ui-control-height: calc(2.5rem + 2 * var(--ui-border-width));
     --ui-delay-feedback: 0.3s;
   }
 
   :root,
   .ui-dark {
     --ui-color-error: light-dark(#a3262b, #ffa39c);
+    --ui-color-good: light-dark(#16583a, #8fd6a8);
   }
 
   .ui-dark {

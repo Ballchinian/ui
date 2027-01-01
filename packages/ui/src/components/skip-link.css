@@ -1,0 +1,15 @@
+@layer ui {
+  .ui-skip-link {
+    position: absolute;
+    z-index: 20;
+    inset: var(--ui-space-1) auto auto var(--ui-space-1);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    border-radius: var(--ui-radius);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-size: var(--ui-text);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+}

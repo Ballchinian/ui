@@ -1,0 +1,61 @@
+@layer ui {
+  .ui-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-1);
+  }
+
+  .ui-choice {
+    position: relative;
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    min-height: var(--ui-control-height);
+    padding: var(--ui-space-half) var(--ui-space-2);
+    border: var(--ui-border-width) solid
+      color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
+    border-radius: var(--ui-radius-pill);
+    font-size: var(--ui-text);
+    line-height: var(--ui-line-height);
+    cursor: pointer;
+  }
+
+  .ui-choice > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* React Aria marks a group of radios as wrong on the group, not on each radio. */
+  :where(.ui-choices:has([aria-invalid="true"])) > .ui-choice,
+  :where([aria-invalid="true"] > .ui-choices) > .ui-choice {
+    border-color: var(--ui-color-error);
+  }
+
+  .ui-choice:hover {
+    background: color-mix(in srgb, currentcolor var(--ui-tint), transparent);
+  }
+
+  .ui-choice:has(:checked) {
+    border-color: transparent;
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: 600;
+  }
+
+  .ui-choice:has(:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* WCAG 1.4.1: forced colours remove the fill that marks a picked answer. */
+  @media (forced-colors: active) {
+    .ui-choice:has(:checked) {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

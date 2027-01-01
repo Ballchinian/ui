@@ -1,0 +1,28 @@
+@layer ui {
+  .ui-dialog {
+    box-sizing: border-box;
+    width: min(30rem, 100% - 2 * var(--ui-space-2));
+    padding: var(--ui-space-4);
+    border: var(--ui-border-width) solid transparent;
+    border-radius: var(--ui-radius-large);
+    background: var(--color-field);
+    color: var(--color-on-field);
+    font-size: var(--ui-text);
+    line-height: var(--ui-line-height);
+  }
+
+  .ui-dialog:where([open]) {
+    display: grid;
+    gap: var(--ui-space-2);
+  }
+
+  .ui-dialog::backdrop {
+    background: var(--ui-color-backdrop);
+  }
+
+  .ui-dialog-title {
+    margin: 0;
+    font-size: var(--ui-text-large);
+    line-height: 1.2;
+  }
+}
