@@ -10,6 +10,7 @@ export type DialogProps = {
   title: string;
   children: ReactNode;
   isOpen: boolean;
+  /** Runs on Escape too. Set `isOpen` to false here, or the pop-up stays open. */
   onClose: () => void;
 };
 

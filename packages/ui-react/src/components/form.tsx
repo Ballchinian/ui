@@ -15,7 +15,9 @@ import { Button, type ButtonProps } from "./button";
 import { type FieldErrors, FieldErrorsContext } from "./field";
 
 export type FormErrors = {
+  /** Shown above the fields. */
   form?: string;
+  /** Messages for each field, by its `name`. */
   fields?: FieldErrors;
 };
 
@@ -25,6 +27,7 @@ export type FormProps = Omit<
 > & {
   children: ReactNode;
   errors?: FormErrors | undefined;
+  /** While true, the form can't be sent again. */
   isPending?: boolean;
 };
 
@@ -58,6 +61,7 @@ export function Form(props: FormProps) {
   );
 }
 
+/** Shows when its `Form` is sending, which a plain `Button` doesn't. */
 export function SubmitButton(props: Omit<ButtonProps, "type">) {
   const isPending = useContext(PendingContext);
   return (

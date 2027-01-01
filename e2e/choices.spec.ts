@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { openPlainPage, plainSiteUrl } from "./support/plain-page.ts";
 
 const option = (value: string, label: string) =>
@@ -75,4 +75,87 @@ test("a pop-up is out of sight until opened, and again once closed", async ({
 
   await popUp.getByRole("button", { name: "Keep it" }).click();
   await expect(popUp).toBeHidden();
+});
+
+// Chromium still opens pop-ups itself after the properties are deleted, so the event is blocked too.
+const imitateOldBrowser = (page: Page) =>
+  page.addInitScript(() => {
+    Reflect.deleteProperty(HTMLButtonElement.prototype, "commandForElement");
+    Reflect.deleteProperty(HTMLButtonElement.prototype, "command");
+    window.addEventListener(
+      "command",
+      (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      },
+      { capture: true },
+    );
+  });
+
+test("in an older browser, a pop-up blocks the page behind, closes with Escape and opens again", async ({
+  page,
+}) => {
+  await imitateOldBrowser(page);
+  await openPlainPage(page, cancelDialog);
+  const popUp = page.locator("#p");
+  const open = page.getByRole("button", { name: "Open" });
+
+  await open.click();
+  await expect(popUp).toBeVisible();
+  await open.focus();
+  await expect(open).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(popUp).toBeHidden();
+
+  await open.click();
+  await expect(popUp).toBeVisible();
+});
+
+test("in an older browser, a pop-up added later opens, and its close button closes it", async ({
+  page,
+}) => {
+  await imitateOldBrowser(page);
+  await openPlainPage(page, "");
+  await page.locator("body").evaluate((body) => {
+    body.innerHTML = `
+      <button commandfor="later" command="show-modal">Open</button>
+      <dialog class="ui-dialog" id="later" aria-label="Film night">
+        <button type="button" commandfor="later" command="close">Close</button>
+      </dialog>`;
+  });
+  const popUp = page.locator("#later");
+
+  await page.getByRole("button", { name: "Open" }).click();
+  await expect(popUp).toBeVisible();
+
+  await popUp.getByRole("button", { name: "Close" }).click();
+  await expect(popUp).toBeHidden();
+});
+
+test("in an older browser, a cancelled click opens nothing, and dialogs from elsewhere are left alone", async ({
+  page,
+}) => {
+  await imitateOldBrowser(page);
+  await openPlainPage(
+    page,
+    `${cancelDialog}
+    <button commandfor="other" command="show-modal">Show other</button>
+    <dialog id="other">Not from the library</dialog>`,
+  );
+  await page.getByRole("button", { name: "Show other" }).click();
+  await expect(page.locator("#other")).toBeHidden();
+
+  const popUp = page.locator("#p");
+  const open = page.getByRole("button", { name: "Open" });
+  await open.evaluate((button) =>
+    button.addEventListener("click", (event) => event.preventDefault(), {
+      once: true,
+    }),
+  );
+  await open.click();
+  await expect(popUp).toBeHidden();
+
+  await open.click();
+  await expect(popUp).toBeVisible();
 });

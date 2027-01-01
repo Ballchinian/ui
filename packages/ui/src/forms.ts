@@ -1,3 +1,5 @@
+import { helpOlderBrowsers } from "./dialogs";
+
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const sending = "data-sending";
@@ -11,6 +13,7 @@ window.addEventListener("submit", stopSecondSend, { capture: true });
 window.addEventListener("submit", markAsSending);
 window.addEventListener("pageshow", clearSending);
 focusServerError();
+helpOlderBrowsers();
 
 function showBrowserError(event: Event) {
   const control = event.target;

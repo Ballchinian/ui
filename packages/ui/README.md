@@ -9,7 +9,7 @@ npm install @ethannewiss/ui
 It has two files. A site without npm can copy them from the package's `dist` folder.
 
 - `styles.css` is the look. First [set the site's colours](https://github.com/Ballchinian/ui#setting-the-colours), then load it.
-- `forms.js` looks after forms. Load it once, with `<script type="module" src="/forms.js"></script>`.
+- `forms.js` looks after forms, and opens pop-ups in older browsers. Load it once, with `<script type="module" src="/forms.js"></script>`.
 
 With a bundler, import both:
 
@@ -67,7 +67,7 @@ Choices are radios to pick one, or checkboxes to pick several:
 </fieldset>
 ```
 
-A pop-up needs no script. `commandfor` and `command` work in browsers from the end of 2025. For older ones, open it with `showModal()`.
+A pop-up is a `<dialog class="ui-dialog">`. `commandfor` names the one to open, and `command` can be `show-modal` or `close`. Browsers from the end of 2025 do this by themselves, and `forms.js` does it in older ones.
 
 ```html
 <button class="ui-button" type="button" commandfor="cancel" command="show-modal">Cancel film night</button>

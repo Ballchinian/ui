@@ -7,7 +7,9 @@ import {
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 
 export type ButtonLook = {
+  /** `danger` is for actions that can't be undone, such as deleting. */
   variant?: ButtonVariant | undefined;
+  /** `small` is as tall as a text box, so the two line up in a row. */
   size?: "small" | undefined;
   fullWidth?: boolean | undefined;
 };

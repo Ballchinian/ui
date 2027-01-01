@@ -10,7 +10,11 @@ export type TextFieldProps = Omit<
   AriaTextFieldProps,
   "className" | "children"
 > &
-  FieldText & { multiline?: boolean; placeholder?: string };
+  FieldText & {
+    multiline?: boolean;
+    /** A short example. It goes once someone types, so put advice in `description`. */
+    placeholder?: string;
+  };
 
 export function TextField({
   label,
