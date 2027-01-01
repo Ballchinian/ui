@@ -1,5 +1,11 @@
 # @ethannewiss/ui-react
 
+## 1.1.0
+
+### Minor Changes
+
+- ad786a2: Adds messages, choices, folds, pop-up windows, badges, labels in capitals, links to a new tab, skip links and hidden text. Buttons can be small, or a red outline for deleting and cancelling. Hovering over a part in an editor explains what its name does not say.
+
 ## 1.0.0
 
 ### Major Changes
