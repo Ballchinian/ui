@@ -19,6 +19,12 @@ export {
   type ChoiceGroupProps,
   type ChoiceProps,
 } from "./components/choice";
+export {
+  ChoiceButton,
+  type ChoiceButtonProps,
+  ChoiceRow,
+  type ChoiceRowProps,
+} from "./components/choice-button";
 export { Dialog, type DialogProps } from "./components/dialog";
 export type { FieldErrors } from "./components/field";
 export { Fold, type FoldProps } from "./components/fold";

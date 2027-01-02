@@ -69,6 +69,16 @@ Choices are radios to pick one, or checkboxes to pick several:
 
 With `data-variant="outline"` on `ui-choices`, a picked answer has an outline and a tick, not a solid fill.
 
+A choice can also be a link to another page, or a button that changes this one. `aria-current` marks the link to the open page, and your script sets `aria-pressed` on a button:
+
+```html
+<nav class="ui-choices" aria-label="Order">
+  <a class="ui-choice" href="/films?order=new" aria-current="page">Newest first</a>
+  <a class="ui-choice" href="/films?order=old">Oldest first</a>
+</nav>
+<button class="ui-choice" type="button" aria-pressed="false">Free</button>
+```
+
 A pop-up is a `<dialog class="ui-dialog">`. `commandfor` names the one to open, and `command` can be `show-modal` or `close`. Browsers from the end of 2025 do this by themselves, and `forms.js` does it in older ones.
 
 ```html

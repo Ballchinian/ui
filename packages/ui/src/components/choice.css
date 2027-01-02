@@ -15,8 +15,12 @@
     border: var(--ui-border-width) solid
       color-mix(in srgb, currentcolor var(--ui-quiet), transparent);
     border-radius: var(--ui-radius-pill);
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
     font-size: var(--ui-text);
     line-height: var(--ui-line-height);
+    text-decoration: none;
     cursor: pointer;
   }
 
@@ -38,14 +42,25 @@
     background: color-mix(in srgb, currentcolor var(--ui-tint), transparent);
   }
 
-  .ui-choice:has(:checked) {
+  .ui-choice:is(
+    :has(:checked),
+    [aria-current="page"],
+    [aria-current="true"],
+    [aria-pressed="true"]
+  ) {
     border-color: transparent;
     background: var(--color-action);
     color: var(--color-on-action);
     font-weight: 600;
   }
 
-  :where(.ui-choices[data-variant="outline"]) > .ui-choice:has(:checked) {
+  :where(.ui-choices[data-variant="outline"])
+    > .ui-choice:is(
+      :has(:checked),
+      [aria-current="page"],
+      [aria-current="true"],
+      [aria-pressed="true"]
+    ) {
     gap: var(--ui-space-half);
     padding-inline: var(--ui-space-1);
     border-color: var(--color-action);
@@ -55,7 +70,12 @@
 
   /* WCAG 1.4.1: the outline and tint alone would show a picked answer by colour. */
   :where(.ui-choices[data-variant="outline"])
-    > .ui-choice:has(:checked)::before {
+    > .ui-choice:is(
+      :has(:checked),
+      [aria-current="page"],
+      [aria-current="true"],
+      [aria-pressed="true"]
+    )::before {
     content: "\2713" / "";
     font-size: var(--ui-text-small);
   }
@@ -65,9 +85,20 @@
     cursor: not-allowed;
   }
 
+  /* React Aria counts a click on a disabled button as unfinished, then ignores the next one. */
+  .ui-choice:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
   /* WCAG 1.4.1: forced colours remove the fill that marks a picked answer. */
   @media (forced-colors: active) {
-    .ui-choice:has(:checked) {
+    .ui-choice:is(
+      :has(:checked),
+      [aria-current="page"],
+      [aria-current="true"],
+      [aria-pressed="true"]
+    ) {
       background: Highlight;
       color: HighlightText;
       forced-color-adjust: none;

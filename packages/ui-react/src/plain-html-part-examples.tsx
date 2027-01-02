@@ -3,7 +3,9 @@ import {
   Button,
   CapsLabel,
   Choice,
+  ChoiceButton,
   ChoiceGroup,
+  ChoiceRow,
   Dialog,
   Fold,
   Form,
@@ -106,6 +108,21 @@ export const partExamples: Example[] = [
       </div>
     </fieldset>`,
   },
+  ...([undefined, "outline"] as const).map((variant) => ({
+    part: `${variant ?? "filled"} choice buttons`,
+    react: (
+      <ChoiceRow variant={variant}>
+        <ChoiceButton>Free</ChoiceButton>
+        <ChoiceButton defaultSelected>Nearby</ChoiceButton>
+        <ChoiceButton isDisabled>Online</ChoiceButton>
+      </ChoiceRow>
+    ),
+    html: `<div class="ui-choices" ${variant ? `data-variant="${variant}"` : ""}>
+      <button class="ui-choice" type="button" aria-pressed="false">Free</button>
+      <button class="ui-choice" type="button" aria-pressed="true">Nearby</button>
+      <button class="ui-choice" type="button" aria-pressed="false" disabled>Online</button>
+    </div>`,
+  })),
   ...(["single", "multiple"] as const).map((selectionMode) => ({
     part: `wrong ${selectionMode} choice`,
     react: (

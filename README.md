@@ -62,7 +62,7 @@ The parts are ordinary HTML with the library's class names, and one small script
 - **Buttons** come in three strengths: a main one, a second one, and a quiet one that is only text. A red outline marks one that deletes or cancels something, and a small size fits beside text. Any of them can fill the width of the page. A link can look like a button too.
 - **Text boxes** have a label, an optional hint and a place for an error. A short example can sit inside the empty box. They can hold one line or several.
 - **Checkboxes** work alone, such as for agreeing to terms, or in a group to pick several things.
-- **Choices** are rounded buttons for picking one answer or several, such as the days someone is free.
+- **Choices** are rounded buttons for picking one answer or several, such as the days someone is free. They can also be links between pages, or buttons that switch a filter on.
 - **Menus** let people pick one option from a list. They open the browser's own list, so a phone shows the picker its owner is used to.
 - **Forms** show what went wrong beside the box it belongs to, and move people to the first problem. While a form is sending, a second press does nothing.
 - **Cards** group things together on a light or a dark background. On a dark one, everything inside switches to colours that are readable on dark.
