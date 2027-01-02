@@ -1,4 +1,10 @@
-import { Choice, ChoiceGroup } from "@ethannewiss/ui-react";
+import {
+  Choice,
+  ChoiceButton,
+  ChoiceGroup,
+  ChoiceRow,
+} from "@ethannewiss/ui-react";
+import { ChoiceLink } from "@ethannewiss/ui-react/react-router";
 
 export function ChoiceExamples() {
   return (
@@ -26,6 +32,18 @@ export function ChoiceExamples() {
         <Choice value="fri">Friday evening</Choice>
         <Choice value="sat">Saturday evening</Choice>
       </ChoiceGroup>
+      <nav aria-label="Order">
+        <ChoiceRow variant="outline">
+          <ChoiceLink isCurrent to="/">
+            Newest first
+          </ChoiceLink>
+          <ChoiceLink to="/">Oldest first</ChoiceLink>
+        </ChoiceRow>
+      </nav>
+      <ChoiceRow>
+        <ChoiceButton defaultSelected>Free</ChoiceButton>
+        <ChoiceButton>Nearby</ChoiceButton>
+      </ChoiceRow>
     </>
   );
 }

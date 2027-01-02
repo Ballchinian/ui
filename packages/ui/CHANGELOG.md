@@ -1,5 +1,11 @@
 # @ethannewiss/ui
 
+## 1.3.0
+
+### Minor Changes
+
+- 623a8cc: Choices can be links to other pages, or buttons that change the page at once, as well as answers in a form.
+
 ## 1.2.0
 
 ### Minor Changes
